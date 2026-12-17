@@ -7,17 +7,17 @@
 :root {
     --facebook: #3b5999;
     --instagram: #e4405f;
-    --twitter: #000000;
-    --links: "Montserrat";
+    --twitter: #000000;    
 }
 
 html {   
     margin: 0;
-    background-color: #4C5866 !important; 
+    background-color: #081426!important; 
 }
 
 body {
     background-color: #081426;
+    font-family: "Montserrat";
 }
 
 header {    
@@ -141,8 +141,7 @@ nav {
     text-decoration: none;
     color: #9b9da0;    
     font-size: 1.7rem;  
-    text-shadow: 0.1rem 0.1rem black; 
-    font-family: var(--links);
+    text-shadow: 0.1rem 0.1rem black;    
 }
 
 .menu a:hover {
@@ -215,8 +214,7 @@ p.jujuy {
     left: 50%;
     transform: translate(-50%, -50%);
     width: 100%;
-    font-size: 5vw;
-    font-family: "Montserrat" 700;
+    font-size: 5vw;    
     text-shadow: 0.1rem 0.1rem black;
     color: #ffffff;
     text-align: center;
@@ -228,8 +226,7 @@ section .lugares {
     margin-bottom: 3em;
 }
 
-h2 {
-    font-family: var(--links);
+h2 {    
     font-size: 3rem;
     font-weight: 5rem bold;
     margin-bottom: 1rem;
@@ -239,11 +236,16 @@ h2 {
 }
 
 h3 {
-    font-size: 2rem;
+    font-size: 3rem;
     color: #dcdcdc;
     font-weight: 0.5em;
     text-align: center;
     margin-top: 2rem;
+}
+
+.sponsors {
+    height: 100%;
+    margin-top: 15rem;
 }
 
 .boxContainer {
@@ -352,194 +354,128 @@ h5:hover {
 }*/
 
 #carrusel-contenido {
-    flex-wrap: wrap;
-    gap: 2px;
     margin: 14px auto;
     overflow: hidden;
-    text-align: left;
-    width: 55%;
+    width: 80%;
     height: 15rem;
 }
 
-.imagenes {
-    height: /*30vh*/16rem;
-    width: auto;    
-    justify-content:center;
-    margin-left: 20rem;
-    padding: 1.5em;
-    margin: 0;
+#carrusel-caja {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    animation: sponsors-marquee 80s linear infinite;
+}
+
+.carrusel-grupo {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
 }
 
 .carrusel-elemento {
-    justify-content: center;
-    float: left;
-    width: 33.33%;
-    height: 25vh;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 1.5rem;
 }
 
+.imagenes {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 9rem;
+    max-height: 15rem;
+    padding: 1rem;
+    object-fit: contain;
+}
 
-@-moz-keyframes automatizacion {
-    0% {
-        margin-left: 0;
-    }
-
-    30% {
-        margin-left: 0;
-    }
-
-    35% {
-        margin-left: -100%;
-    }
-
-    65% {
-        margin-left: -100%;
-    }
-
-    70% {
-        margin-left: -200%;
-    }
-
-    95% {
-        margin-left: -200%;
-    }
-
-    100% {
-        margin-left: 0;
+@keyframes sponsors-marquee {
+    to {
+        transform: translateX(-50%);
     }
 }
 
-@-webkit-keyframes automatizacion {
-    0% {
-        margin-left: 0;
+@media screen and (max-width: 767px) {
+    #carrusel-contenido {
+        width: 90%;
+        height: 10rem;
     }
 
-    30% {
-        margin-left: 0;
+    .carrusel-elemento {
+        gap: 0.75rem;
     }
 
-    35% {
-        margin-left: -100%;
-    }
-
-    65% {
-        margin-left: -100%;
-    }
-
-    70% {
-        margin-left: -200%;
-    }
-
-    95% {
-        margin-left: -200%;
-    }
-
-    100% {
-        margin-left: 0%;
+    .imagenes {
+        max-width: 7rem;
+        max-height: 6rem;
+        padding: 0.5rem;
     }
 }
 
-@keyframes automatizacion {
-    0% {
-        margin-left: 0;
+@media (prefers-reduced-motion: reduce) {
+    #carrusel-caja {
+        animation: none;
     }
-
-    30% {
-        margin-left: 0;
-    }
-
-    35% {
-        margin-left: -100%;
-    }
-
-    65% {
-        margin-left: -100%;
-    }
-
-    70% {
-        margin-left: -200%;
-    }
-
-    95% {
-        margin-left: -200%;
-    }
-
-    100% {
-        margin-left: 0;
-    }
-}
-
-
-#carrusel-caja {
-    -moz-animation: automatizacion 15s infinite linear;
-    -o-animation: automatizacion 15s infinite linear;
-    -webkit-animation: automatizacion 15s infinite linear;
-    animation: automatizacion 15s infinite linear;
-    -webkit-transition: all 0.75s ease;
-    -moz-transition: all 0.75s ease;
-    -ms-transition: all 0.75s ease;
-    -o-transition: all 0.75s ease;
-    transition: all 0.75s ease;
-    height: 31.25rem;
-        /*500px;*/
-        /*80vw;*/
-    width: 300%;
 }
 
 footer {   
     width: 100%;
-    height: 26rem;
-    background-color: brown;
+    height: auto;
+    background-color: #1C2541;
     
 }
 
 #logo {
-    width: 20%;
+    width: 30%;
     margin-left: 2rem;
 }
 
 h4 {
-    padding: 1rem;
+    padding-top: 3rem;
     text-align: center;
     width: 100%;
-    background-color: rgb(133, 36, 36);
-}
+    font-size: large;
+}    
 
 .column ul {
     list-style-type: none;
     padding-bottom: 1rem;
+    color: #dcdcdc;    
 }
 
-#contact {
-    font-family: Arial, Helvetica, sans-serif;
-    color: black;
+#contact {    
+    color: #dcdcdc;
     font-weight: 600;
     margin: 2rem 0 0.5rem 2rem ;
     justify-items: left;
 }
 
 .redes-container {
-    display: block;
-    text-align: right;
+    display: flex;    
+    text-align: center;
+    width: fit-content;
+    height: fit-content;
 }
 
 .redes-container ul li {
     display: inline-block;
-    width: 3.5rem;
-    align-items: last baseline;
-    justify-items: right;
+    width: auto;
+              
 }
 
 .redes-container ul li a {
     display: block;
-    padding: 0 2rem 0 1rem;
-    background: #333;
+    width: 3rem;
+    background: transparent;
     color: #fff;
     line-height: 50px;
     margin-top: 0%;
-    font-size: 20px;
-    align-items: right;
-    box-shadow: 0 3px 3px 0px rgba(0, 0, 0, .2);
-    transition: .2s;
+    font-size: 20px;    
+   /* box-shadow: 0 3px 3px 0px rgba(0, 0, 0, .2); */
+    transition: .2s;    
 }
 
 .redes-container ul li a:hover {
@@ -561,18 +497,18 @@ h4 {
 }
 
 .contacto p {
-    color: black;
+    color: #dcdcdc;
     text-align: right;
     margin-right: 3rem;
 }
 
-div .foot {
+.foot {
     text-align: center;
     width: 100%;
-    height: 2rem;
-    background-color: rgb(133, 36, 36);
+    height: 2rem;    
     padding: 10px;
     margin-bottom: 0;
+    color: #dcdcdc;
 }
 
 .footer-container {
@@ -695,27 +631,6 @@ div .foot {
         justify-self: center;
     }
 
-    .carrusel-elemento {
-        height: 10em;
-        width: auto;
-    }
-
-    .imagenes {
-        margin: 0;
-        height: 8rem;
-        width: auto;
-    }
-
-    #carrusel-caja {
-        padding-bottom: 0;
-        margin-bottom: 0;
-        height: 10rem;
-    }
-
-    div#carrusel-contenido {
-        max-height: 8rem;
-    }
-
     .footer-container {
         margin-top: 0%;
     }
@@ -799,8 +714,7 @@ div .foot {
     }
 
     h2 {
-        background-color: #f8f8f8;
-        font-family: "Montserrat";
+        background-color: #f8f8f8;        
         text-align: center;
         font-size: 1.7rem;
         font-weight: 1.7rem;
