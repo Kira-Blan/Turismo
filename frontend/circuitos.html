@@ -5,8 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./Assets/css/circuitos.css">
+    <link rel="stylesheet" href="./Assets/css/style.css">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="shortcut icon" href="imagenes.html/favicon-16x16.png" type="image/x-icon">
+    <link rel="shortcut icon" href="./Assets/imagenes/logo_turismo.ico" type="image/x-icon">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="icon" type="image/png" sizes="512x512" href="/frontend/Assets/imagenes/android-chrome-512x512.png" <link
@@ -27,25 +28,53 @@
             <div>
                 <section class="top-nav">
                     <div id="logo-nav">
-                        <a href="index.html"><img src="./Assets/imagenes/android-chrome-512x512.png" id="logo-nav"></a>
+                        <a href="index.html"><img src="./Assets/imagenes/Turismo_logo.png" id="logo-nav"></a>
                     </div>
                     <input id="menu-toggle" type="checkbox" />
                     <label class='menu-button-container' for="menu-toggle">
                         <div class='menu-button'></div>
                     </label>
                     <ul class="menu">
-                        <li><a href="quienes-somos.html">Quienes somos</a></li>
-                        <li><a href="Circuitos.html">Circuitos</a></li>
-                        <li><a href="Promos.html">Promos</a></li>
+                        <li><a href="quienes-somos.html">Quienes somos</a></li>                        
+                        <li><a href="./index.html#promociones">Promociones</a></li>
                         <li><a href="contactanos.html" id="contactanos">Contacto</a></li>
                     </ul>
+                    <div class="logueo">
+                        <button class="registro"><a href="./template/login.html?mode=register" target="_blank">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="#e8604c" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+                                    <path d="M16 19h6" />
+                                    <path d="M19 16v6" />
+                                    <path d="M6 21v-2a4 4 0 0 1 4 -4h4" />
+                                </svg> Registrarse</button>
+                        
+                        <button class="inicio_sesion"><a href="./template/login.html?mode=login" target="_blank"><svg <svg
+                                    xmlns="http://www.w3.org/2000/svg" class="icon-lock" width="28" height="28"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="#e8604c" fill="none"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M12 3c7.2 0 9 1.8 9 9s-1.8 9 -9 9s-9 -1.8 -9 -9s1.8 -9 9 -9z" />
+                                    <path
+                                        d="M8 11m0 1a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1z" />
+                                    <path d="M10 11v-2a2 2 0 1 1 4 0v2" />
+                                </svg> Iniciar Sesión</a></button>
+                    </div>
                 </section>
                 <div>
         </nav>
     </header>
     <main>
+        <div class="banner">
+            <img src="./Assets/imagenes/iguazu.png" alt="">
+            <img src="./Assets/imagenes/flor.png" alt="">
+            <img src="./Assets/imagenes/inca.png" alt="">
+        </div>
+        <section class="circuitos">
+            <h1>Circuitos más elegidos</h1>
         <div id="video1" class="card-video">
-            <h2> Valles y quebradas</h2>
+            <h2> Valles y Quebradas</h2>
             <div class="video">
                 <iframe width="560" height="315" src="https://www.youtube.com/embed/w9htAjWDcBM?si=hlCU2ZmcOjjzlsWF"
                     title="YouTube video player" frameborder="0"
@@ -53,9 +82,7 @@
                     allowfullscreen></iframe>
             </div>
             <div class="norte">
-                <p> En este itinerario de 10 días por el norte argentino opcionalmente se pueden sumar días contratando
-                    el paquete especial de excursiones con visitas guiadas. También pueden sumar el viaje al Tren a las
-                    Nubes y otras localidades en la Quebrada de Humahuaca, como Yala, Maimará o Humahuaca.</p>
+                <p> En este itinerario de 10 días por el norte argentino opcionalmente se pueden sumar días contratando el paquete especial de excursiones con visitas guiadas. También pueden sumar el viaje al Tren a las Nubes y otras localidades en la Quebrada de Humahuaca, como Yala, Maimará o Humahuaca.</p>
                 <ol>
                     <li>Parque Provincial Ischigualasto: Valle Fértil y Valle de La Luna</li>
                     <li>Catamarca y Cuesta del Portezuelo</li>
@@ -75,9 +102,7 @@
                     allowfullscreen></iframe>
             </div>
             <div class="sur">
-                <p>Con este tour de 11 días por la Patagonia visitará Puerto Madryn, desde donde podrá realizar avistaje
-                    de Ballenas y Pingüinos en la Península Valdés, conocerá Ushuaia y Calafate, el Glaciar Perito
-                    Moreno y el Parque Nacional Tierra del Fuego, Bariloche y su lago Nahuel Huapi</p>
+                <p>Con este tour de 11 días por la Patagonia visitará Puerto Madryn, desde donde podrá realizar avistaje de Ballenas y Pingüinos en la Península Valdés, conocerá Ushuaia y Calafate, el Glaciar Perito Moreno y el Parque Nacional Tierra del Fuego, Bariloche y su lago Nahuel Huapi</p>
                 <ol>
                     <li>Puerto Madryn</li>
                     <li>Bariloche</li>
@@ -97,9 +122,7 @@
                     allowfullscreen></iframe>
             </div>
             <div class="costa">
-                <p> Con un paquete de 6 días en la Costa Atlántica tendrá acceso a todas las exclusivas localidades
-                    escondidas entre bosques, médanos y amplias playas vírgenes. Con sus kilómetros interminables de
-                    playas, conjuga el atractivo de sus variados paisajes con sus diferentes ciudades balnearias.</p>
+                <p> Con un paquete de 6 días en la Costa Atlántica tendrá acceso a todas las exclusivas localidades escondidas entre bosques, médanos y amplias playas vírgenes. Con sus kilómetros interminables de playas, conjuga el atractivo de sus variados paisajes con sus diferentes ciudades balnearias.</p>
                 <ol>
                     <li>Cariló</li>
                     <li>San Bernardo</li>
@@ -110,6 +133,24 @@
                 </ol>
             </div>
         </div>
+            <div id="video4" class="card-video">
+            <h2>Selvas y Ríos</h2>
+            <div class="video">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/00yk1TZC9CA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="litoral">
+                <p> Con un paquete de 5 noches tendrá acceso a todos los exclusivos paisajes naturales del litoral argentino, opcionalmente se puede contratar el paquete especial de excursiones con visitas guiadas en donde un experto le dará un tour con accesos a zonas exclusivas para avistaje de fauna y safaris fotográficos.</p>
+                <ol>
+                    <li>Cataratas del Iguazú</li>
+                    <li>Esteros del Iberá</li>
+                    <li>Paraná</li>
+                    <li>Selva misionera</li>
+                    <li>Bañado la Estrella</li>
+                    <li>Ruinas de San Ignacio</li>
+                </ol>
+            </div>
+        </div>
+        </section>
     </main>
     <footer>
         <div class="footer-container">

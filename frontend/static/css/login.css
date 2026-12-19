@@ -92,6 +92,16 @@ form p a {
     margin-left: 5px;    
 }
 
+.auth-message {
+    min-height: 18px;
+    margin-top: 8px;
+    color: #FFFFFF;
+}
+
+.auth-message.error {
+    color: #ff9a8d;
+}
+
 .btn-field {
     width: 100%;
     display: flex;
@@ -118,4 +128,9 @@ form p a {
 .btn-field button.disable {
     background-color: #EAEAEA;
     color: #2C2F35;
+}
+
+.btn-field button:disabled {
+    cursor: wait;
+    opacity: 0.7;
 }

@@ -201,25 +201,52 @@ a {
     padding: 20px;
 }
 
+.banner {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+main .banner img {
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    width: 33.333%;
+    height: auto;
+}
+
+h1 {
+    margin-top: 7rem;
+    font-size: 3rem;
+}
+
 .video {
     display: inline-block;
     margin-left: 2rem;
 }
 
 
-h2 {
+.card-video h2 {
     font-size: xx-large;
     text-align: center;
-    margin-bottom: 1rem;
-    background: linear-gradient(to right, #f46b45, #eea849);
-    padding: 1em;
+    margin: 0;
+    background: linear-gradient(115deg, rgb(74, 162, 192), rgb(147, 228, 255));    
+     /*background: linear-gradient(90deg, #829fd9,#b3ecff); */ 
+    padding: 1rem;
+    width: 100%;
+}
+
+.circuitos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .card-video {
-    display: inline-block;
-    border-color: #f46b45;
+    display: inline-block;  
+    justify-items: center;  
     width: 90%;    
-    margin-left: 5rem;
+    
     margin-top: 3rem;
     margin-bottom: 2rem;
     height: auto;
@@ -240,7 +267,10 @@ h2 {
     font-size: medium;
 }
 
-.norte {
+.norte, 
+.sur,
+.costa,
+.litoral {
     display: inline-block;
     width: 45%;
     margin: 2rem;
@@ -249,14 +279,17 @@ h2 {
     font-weight: bold;
 }
 
-.norte ol li {
+.norte ol li,
+.sur ol li,
+.costa ol li,
+.litoral ol li {
     margin-left: 2em;
     margin-top: 1em;
     margin-bottom: 1.5em;
     font-size: medium;
 }
 
-.sur {    
+/*.sur {    
     display: inline-block;
     width: 45%;
     margin: 2rem;
@@ -285,7 +318,7 @@ h2 {
     margin-left: 2em;
     margin-top: 1em;
     margin-bottom: 1.5em        
-}
+} */
 
 footer {
     background-color: brown;
@@ -612,9 +645,9 @@ div .foot {
         padding-bottom: 2em;
     } 
 
-    .card-video.h2 {
+    .card-video h2 {
         margin: 0;
-        margin-top: 1em;
+        
     }
 
     div.card-video {
@@ -832,5 +865,29 @@ div .foot {
     .redes-container ul li a {
         margin: 0.5em;        
     }    
+}
+
+.top-nav {
+    background-color: #081426;
+    background-image: none;
+    color: #e8604c;
+}
+
+.top-nav .menu a {
+    color: #9b9da0;
+    font-family: "Montserrat";
+    font-size: 1.7rem;
+    text-decoration: none;
+    text-shadow: 0.1rem 0.1rem black;
+}
+
+.top-nav .menu a:hover {
+    color: #E87511;
+}
+
+.top-nav .menu-button,
+.top-nav .menu-button::before,
+.top-nav .menu-button::after {
+    background-color: #e8604c;
 }
     

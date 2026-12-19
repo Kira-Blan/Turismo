@@ -24,7 +24,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
     <title>Turismo</title>
-
 </head>
 
 <body>
@@ -33,21 +32,44 @@
             <div>
                 <section class="top-nav">
                     <div>
-                        <a href="index.html"><img src="Assets/imagenes/logo_turismo.png" id="logo-nav"></a>
+                        <a href="./index.html"><img src="./Assets/imagenes/logo_turismo.ico" id="logo-nav"></a>
                     </div>
                     <input id="menu-toggle" type="checkbox" />
                     <label class='menu-button-container' for="menu-toggle">
-                        <div class='menu-button'>
-                        </div>
+                        <div class='menu-button'></div>
                     </label>
                     <ul class="menu">
-                        <li><a href="quienes-somos.html">Quienes somos</a></li>
-                        <li><a href="Circuitos.html">Circuitos</a></li>
-                        <li><a href="Promos.html">Promos</a></li>
-                        <li><a href="contactanos.html" id="contactanos">Contacto</a></li>
-                        <li></li>
+                        <li><a href="./quienes-somos.html">Quienes somos</a></li>
+                        <li><a href="./Circuitos.html">Circuitos</a></li>
+                        <li><a href="./index.html#promociones">Promociones</a></li>
+                        <li><a href="./contactanos.html" id="contactanos">Contacto</a></li>
                     </ul>
+
+                    <div class="logueo">
+                        <button class="registro"><a href="./template/login.html?mode=register" target="_blank">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="#e8604c" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+                                    <path d="M16 19h6" />
+                                    <path d="M19 16v6" />
+                                    <path d="M6 21v-2a4 4 0 0 1 4 -4h4" />
+                                </svg> Registrarse</button>
+                        
+                        <button class="inicio_sesion"><a href="./template/login.html?mode=login" target="_blank"><svg <svg
+                                    xmlns="http://www.w3.org/2000/svg" class="icon-lock" width="28" height="28"
+                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="#e8604c" fill="none"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M12 3c7.2 0 9 1.8 9 9s-1.8 9 -9 9s-9 -1.8 -9 -9s1.8 -9 9 -9z" />
+                                    <path
+                                        d="M8 11m0 1a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1z" />
+                                    <path d="M10 11v-2a2 2 0 1 1 4 0v2" />
+                                </svg> Iniciar Sesión</a></button>
+                    </div>
                 </section>
+               
+            </div>
         </nav>
     </header>
 
