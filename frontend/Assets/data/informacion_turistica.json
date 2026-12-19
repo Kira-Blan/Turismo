@@ -1,0 +1,74 @@
+{
+  "promociones": [
+    {
+      "img": "Assets/imagenes/Merlo.jpg",
+      "lugar": "Merlo",
+      "estadia": "4 Noches",
+      "traslado": "Aereo",
+      "pension": "Media pensión",
+      "precio": 405,
+      "moneda": "USD"
+    },
+    {
+      "img": "Assets/imagenes/bariloche.jpg",
+      "lugar": "Bariloche",
+      "estadia": "5 Noches",
+      "traslado": "Aereo",
+      "pension": "Pensión completa",
+      "precio": 1680,
+      "moneda": "USD"
+    },
+    {
+      "img": "Assets/imagenes/chilecito-la-rioja.jpg",
+      "lugar": "Chilecito",
+      "estadia": "3 Noches",
+      "traslado": "Aereo",
+      "pension": "Pensión completa",
+      "precio": 405,
+      "moneda": "USD"
+    },
+    {
+      "img": "Assets/imagenes/cataratas.jpg",
+      "lugar": "Cataratas",
+      "estadia": "3 Noches",
+      "traslado": "Aereo",
+      "pension": "Media pensión",
+      "precio": 750,
+      "moneda": "USD"
+    },
+    {
+      "img": "Assets/imagenes/mendoza.jpg",
+      "lugar": "Mendoza",
+      "estadia": "4 Noches",
+      "traslado": "Aereo",
+      "pension": "Media pensión",
+      "precio": 500,
+      "moneda": "USD"
+    },
+    {
+      "img": "Assets/imagenes/jujuy.png",
+      "lugar": "Jujuy",
+      "estadia": "6 Noches",
+      "traslado": "Aereo",
+      "pension": "Pension completa",
+      "precio": 900,
+      "moneda": "USD"
+    }
+  ],
+  "medios_de_pago": [
+    "Tarjeta de débito",
+    "Tarjeta de crédito",
+    "Transferencia"
+  ],
+  "horarios_atencion": [
+    {
+      "dias": "De lunes a viernes",
+      "horario": "de 8:00 a 20:00"
+    },
+    {
+      "dias": "Sábados",
+      "horario": "de 8:00 a 14:00"
+    }
+  ],
+  "whatsapp_url": "https://web.whatsapp.com/"
+}
