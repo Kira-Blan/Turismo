@@ -10,9 +10,9 @@
     --twitter: #000000;
 }
 
-html {
-    background-color: rgb(192, 192, 109) (189, 231, 110);
+html {   
     margin: 0;
+    font-family: "Montserrat";
 }
 
 header {
@@ -36,7 +36,6 @@ nav {
 }
 
 #logo-nav {
-
     width: 4rem;
     margin-top: 0.3em;
     margin-left: 5rem;
@@ -168,16 +167,6 @@ nav {
     .menu>li:not(:last-child) {
         border-bottom: 1px solid #444;
     }
-
-}
-
-#contactanos {
-    /*position: absolute; top: 0%; right:0%;*/
-    content: none;
-    margin: 20px 5px;
-    text-align: right;
-    padding-top: 20px;
-    background-color: transparent;
 }
 
 .menu a {
@@ -216,7 +205,7 @@ main .banner img {
 }
 
 h1 {
-    margin-top: 7rem;
+    margin: 10rem auto 4rem;
     font-size: 3rem;
 }
 
@@ -245,10 +234,8 @@ h1 {
 .card-video {
     display: inline-block;  
     justify-items: center;  
-    width: 90%;    
-    
-    margin-top: 3rem;
-    margin-bottom: 2rem;
+    width: 90%;       
+    margin-bottom: 6rem;
     height: auto;
     overflow: hidden;
     border: 3px solid #333;
@@ -261,7 +248,6 @@ h1 {
     margin: 0;
     padding: 0;
 }
-
 
 .card-video ol li {
     font-size: medium;
@@ -289,149 +275,11 @@ h1 {
     font-size: medium;
 }
 
-/*.sur {    
-    display: inline-block;
-    width: 45%;
-    margin: 2rem;
-    justify-content: right;
-    font-size:medium;
-    font-weight: bold;   
-}
-
-.sur ol li {
-    margin-left: 2em;
-    margin-top: 1em;
-    margin-bottom: 1.5em;
-    font-size: medium;
-}
-
-.costa {    
-     display: inline-block;
-     width: 45%;
-     margin: 2rem;
-    justify-content: right;
-    font-size:medium;
-    font-weight: bold;
-}
-
-.costa ol li {
-    margin-left: 2em;
-    margin-top: 1em;
-    margin-bottom: 1.5em        
-} */
-
-footer {
-    background-color: brown;
-    flex: content;
-    width: 100%;
-}
-
-
-#logo {
-    padding: 1rem;
-}
-
-
 h4 {
     padding: 1rem;
     text-align: center;
     width: 100%;
     background-color: rgb(133, 36, 36);
-}
-
-
-.column ul {
-    list-style-type: none;
-    padding-bottom: 1rem;
-}
-
-.footer-container {
-    display: block;
-    align-items: flex-start;
-    justify-content: space-between;
-    text-decoration: none;
-    margin: 0;
-    padding: 5rem 5rem 0;
-}
-
-#contact {
-    font-family: Arial, Helvetica, sans-serif;
-    color: black;
-    font-weight: 700;
-    margin-bottom: 1px;
-    justify-items: left;
-}
-
-.redes-container {
-    display: block;
-    text-align: right;
-}
-
-.redes-container ul li {
-    display: inline-block;
-    width: 50px;
-    align-items: last baseline;
-    justify-items: right;
-}
-
-.redes-container ul li a {
-    display: block;
-    padding: 0 2rem 0 1rem;
-    background: #333;
-    color: #fff;
-    line-height: 50px;
-    margin-top: 0%;
-    font-size: 20px;
-    align-items: right;
-    box-shadow: 0 3px 3px 0px rgba(0, 0, 0, .2);
-    transition: .2s;
-}
-
-.redes-container ul li a:hover {
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 5px 5px 0px rgba(0, 0, 0, .4);
-    filter: none;
-}
-
-.redes-container ul li .facebook:hover {
-    background: var(--facebook);
-}
-
-.redes-container ul li .instagram:hover {
-    background: var(--instagram);
-}
-
-.redes-container ul li .twitter:hover {
-    background: var(--twitter);
-}
-
-.contacto p {    
-    color: black;
-    text-align: right;
-    margin-right: 3rem;
-}
-
-div .foot {
-    text-align: center;
-    width: 100%;
-    background-color: rgb(133, 36, 36);
-    padding: 5px;
-}
-
-.footer-container {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-}
-
-.column {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.redes-container ul {
-    display: flex;
 }
 
 @media screen and (min-width: 993px) and (max-width: 1023px) {
@@ -461,25 +309,6 @@ div .foot {
         width: 50em;
     }
 
-    .column {
-        width: 40vw;
-    }
-
-    .redes-container {
-        display: flex;       
-        margin-right: 1em;
-    }
-
-    .redes-container ul li {
-        padding: 1rem;
-        margin-right: 1em;
-    }
-
-    .redes-container ul li a {
-        padding-left: 1em;
-        height: 60px; 
-        width: 60px;          
-    } 
 }
 
 @media screen and (min-width: 801px) and (max-width: 992px) {
@@ -511,40 +340,7 @@ div .foot {
         min-height: 300px;
         justify-content: center;
         margin-left: 1.5em;
-    }  
-
-    p, ol, li {
-        margin-left: 2em;
-        width: 600px;
-    }
-
-    .footer-container {       
-        padding: 2em 2em 0em 2em;  
-    }
-
-    .column {
-        width: 40vw;
-    }
-
-    #logo, h5 {
-        margin-left: 2rem;
-    }
-
-    .redes-container {
-        display: flex;       
-        margin-right: 1em;
-    }
-
-    .redes-container ul li {
-        padding: 1rem;
-        margin-right: 1em;
-    }
-
-    .redes-container ul li a {
-        padding-left: 1em;
-        height: 60px; 
-        width: 60px;          
-    } 
+    }          
 } 
 
 @media screen and (min-width: 768px) and (max-width: 800px) { 
@@ -576,13 +372,7 @@ div .foot {
     
     .card-video {
         margin-left: 2.5em;
-    }
-
-    /*.contenedorvideo {
-        display: flex;
-        width: 100%;
-        justify-content: center;
-    }*/         
+    }   
         
     .video iframe {
         margin-top: 1.5em;
@@ -592,38 +382,11 @@ div .foot {
         margin-left: 0.8em;
     }  
     
-    p, ol, li {
+    main p, main ol, main li {
         margin-left: 2em;
         width: 600px;
     }
 
-    .footer-container {       
-        padding: 2em 2em 0em 2em;  
-    }
-
-    .column {
-        width: 40vw;
-    }
-
-    #logo, h5 {
-        margin-left: 2rem;
-    }
-
-    .redes-container {
-        display: flex;       
-        margin-right: 1em;
-    }
-
-    .redes-container ul li {
-        padding: 1rem 0.5rem 0.5rem 1rem;
-        margin-right: 1em;
-    }
-
-    .redes-container ul li a {
-        padding-left: 1em;
-        height: 60px; 
-        width: 60px;          
-    }    
 }
 
 @media screen and (min-width: 451px) and (max-width: 767px) {
@@ -730,25 +493,6 @@ div .foot {
         width: 50vh;
     }     
     
-    .footer-container {
-        padding-bottom: 2em;
-        padding-left: 1.5em;   
-        padding-top: 1em;   
-    }
-
-    .redes-container {
-        display: flex;       
-        margin-right: 2em;
-    }
-
-    .redes-container ul li {
-        padding: 2em;
-        margin-right: 1rem;
-    }
-
-    .redes-container ul li a {
-        margin: 0.5em;        
-    }    
 }
 
 @media screen and (max-width: 450px) { 
@@ -782,13 +526,7 @@ div .foot {
         height: auto;
         border: 3px solid #333;
         border-radius: 20px;
-    }
-
-    /*.contenedorvideo {
-        display: flex;
-        width: 100%;
-        justify-content: center;
-    }*/
+    }    
 
     .video {
         margin-left: 0;
@@ -846,25 +584,6 @@ div .foot {
         padding-bottom: 2em;
     }     
 
-    .footer-container {
-        padding-bottom: 2em;
-        padding-left: 1.5em;   
-        padding-top: 1em;   
-    }
-
-    .redes-container {
-        display: flex;       
-        margin-right: 2em;
-    }
-
-    .redes-container ul li {
-        padding: 2em;
-        margin-right: 1rem;
-    }
-
-    .redes-container ul li a {
-        margin: 0.5em;        
-    }    
 }
 
 .top-nav {
@@ -875,7 +594,7 @@ div .foot {
 
 .top-nav .menu a {
     color: #9b9da0;
-    font-family: "Montserrat";
+    
     font-size: 1.7rem;
     text-decoration: none;
     text-shadow: 0.1rem 0.1rem black;
