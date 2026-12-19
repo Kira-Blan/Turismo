@@ -128,11 +128,29 @@ class Mensaje:
         self.cursor.execute('''CREATE TABLE IF NOT EXISTS usuarios (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             nombre VARCHAR(100) NOT NULL,
+            apellido VARCHAR(100) NOT NULL,
             email VARCHAR(254) NOT NULL,
             password_hash VARCHAR(255) NOT NULL,
             creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
             PRIMARY KEY (id),
             UNIQUE KEY uq_usuarios_email (email)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+            ''')
+        self.cursor.execute("SHOW COLUMNS FROM usuarios LIKE 'apellido'")
+        if self.cursor.fetchone() is None:
+            self.cursor.execute(
+                "ALTER TABLE usuarios ADD COLUMN apellido VARCHAR(100) NOT NULL DEFAULT '' AFTER nombre"
+            )
+        self.cursor.execute('''CREATE TABLE IF NOT EXISTS historial_contrasenas (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            usuario_id BIGINT UNSIGNED NOT NULL,
+            password_hash VARCHAR(255) NOT NULL,
+            usada_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            KEY idx_historial_contrasenas_usuario (usuario_id),
+            CONSTRAINT fk_historial_contrasenas_usuario
+                FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+                ON DELETE CASCADE
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
             ''')
         self.conn.commit()
@@ -223,6 +241,18 @@ def responder_mensaje(id):
         return jsonify({"mensaje": "Mensaje no encontrado"}), 403
 
 
+def validar_contrasena(password):
+    if not isinstance(password, str) or not 8 <= len(password) <= 128:
+        return "La contraseña debe tener entre 8 y 128 caracteres."
+    if not any(caracter.islower() for caracter in password):
+        return "La contraseña debe incluir al menos una letra minúscula."
+    if not any(caracter.isupper() for caracter in password):
+        return "La contraseña debe incluir al menos una letra mayúscula."
+    if not any(not caracter.isalnum() and not caracter.isspace() for caracter in password):
+        return "La contraseña debe incluir al menos un carácter especial."
+    return None
+
+
 @app.post("/api/register")
 def registrar_usuario():
     datos = request.get_json(silent=True)
@@ -230,21 +260,26 @@ def registrar_usuario():
         return jsonify({"error": "Envía los datos del registro en formato JSON."}), 400
 
     nombre = datos.get("name")
+    apellido = datos.get("lastname")
     email = datos.get("email")
     password = datos.get("password")
 
     if not isinstance(nombre, str) or not nombre.strip() or len(nombre.strip()) > 100:
         return jsonify({"error": "Ingresa un nombre de hasta 100 caracteres."}), 400
+    if not isinstance(apellido, str) or not apellido.strip() or len(apellido.strip()) > 100:
+        return jsonify({"error": "Ingresa un apellido de hasta 100 caracteres."}), 400
     if (
         not isinstance(email, str)
         or len(email.strip()) > 254
         or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email.strip())
     ):
         return jsonify({"error": "Ingresa un correo electrónico válido."}), 400
-    if not isinstance(password, str) or not 8 <= len(password) <= 128:
-        return jsonify({"error": "La contraseña debe tener entre 8 y 128 caracteres."}), 400
+    error_contrasena = validar_contrasena(password)
+    if error_contrasena:
+        return jsonify({"error": error_contrasena}), 400
 
     nombre = nombre.strip()
+    apellido = apellido.strip()
     email = email.strip().lower()
     password_hash = generate_password_hash(password)
     connection = None
@@ -254,8 +289,8 @@ def registrar_usuario():
         connection = conectar_base_datos()
         cursor = connection.cursor()
         cursor.execute(
-            "INSERT INTO usuarios (nombre, email, password_hash) VALUES (%s, %s, %s)",
-            (nombre, email, password_hash),
+            "INSERT INTO usuarios (nombre, apellido, email, password_hash) VALUES (%s, %s, %s, %s)",
+            (nombre, apellido, email, password_hash),
         )
         connection.commit()
         usuario_id = cursor.lastrowid
@@ -275,10 +310,15 @@ def registrar_usuario():
 
     session.clear()
     session["user_id"] = usuario_id
-    session["user_name"] = nombre
+    session["user_name"] = f"{nombre} {apellido}"
     return jsonify({
         "mensaje": "Cuenta creada correctamente.",
-        "usuario": {"id": usuario_id, "nombre": nombre, "email": email},
+        "usuario": {
+            "id": usuario_id,
+            "nombre": nombre,
+            "apellido": apellido,
+            "email": email,
+        },
     }), 201
 
 
@@ -304,7 +344,7 @@ def iniciar_sesion():
         connection = conectar_base_datos()
         cursor = connection.cursor(dictionary=True)
         cursor.execute(
-            "SELECT id, nombre, email, password_hash FROM usuarios WHERE email = %s",
+            "SELECT id, nombre, apellido, email, password_hash FROM usuarios WHERE email = %s",
             (email.strip().lower(),),
         )
         usuario = cursor.fetchone()
@@ -322,15 +362,93 @@ def iniciar_sesion():
 
     session.clear()
     session["user_id"] = usuario["id"]
-    session["user_name"] = usuario["nombre"]
+    session["user_name"] = f"{usuario['nombre']} {usuario['apellido']}".strip()
     return jsonify({
         "mensaje": "Inicio de sesión correcto.",
         "usuario": {
             "id": usuario["id"],
             "nombre": usuario["nombre"],
+            "apellido": usuario["apellido"],
             "email": usuario["email"],
         },
     }), 200
+
+
+@app.post("/api/change-password")
+def cambiar_contrasena():
+    usuario_id = session.get("user_id")
+    if not isinstance(usuario_id, int):
+        return jsonify({"error": "Inicia sesión para cambiar la contraseña."}), 401
+
+    datos = request.get_json(silent=True)
+    if not isinstance(datos, dict):
+        return jsonify({"error": "Envía la contraseña actual y la nueva en formato JSON."}), 400
+
+    contrasena_actual = datos.get("current_password")
+    contrasena_nueva = datos.get("new_password")
+    if not isinstance(contrasena_actual, str) or not contrasena_actual:
+        return jsonify({"error": "Ingresa tu contraseña actual."}), 400
+
+    error_contrasena = validar_contrasena(contrasena_nueva)
+    if error_contrasena:
+        return jsonify({"error": error_contrasena}), 400
+
+    connection = None
+    cursor = None
+    try:
+        connection = conectar_base_datos()
+        connection.start_transaction()
+        cursor = connection.cursor(dictionary=True)
+        cursor.execute(
+            "SELECT password_hash FROM usuarios WHERE id = %s FOR UPDATE",
+            (usuario_id,),
+        )
+        usuario = cursor.fetchone()
+        if usuario is None:
+            connection.rollback()
+            session.clear()
+            return jsonify({"error": "La sesión ya no es válida. Inicia sesión nuevamente."}), 401
+
+        hash_actual = usuario["password_hash"]
+        if not check_password_hash(hash_actual, contrasena_actual):
+            connection.rollback()
+            return jsonify({"error": "La contraseña actual es incorrecta."}), 401
+
+        cursor.execute(
+            "SELECT password_hash FROM historial_contrasenas WHERE usuario_id = %s",
+            (usuario_id,),
+        )
+        hashes_anteriores = cursor.fetchall()
+        hashes_contrasena = [hash_actual] + [
+            fila["password_hash"] for fila in hashes_anteriores
+        ]
+        if any(
+            check_password_hash(hash, contrasena_nueva)
+            for hash in hashes_contrasena
+        ):
+            connection.rollback()
+            return jsonify({"error": "No puedes reutilizar una contraseña anterior."}), 409
+
+        nuevo_hash = generate_password_hash(contrasena_nueva)
+        cursor.execute(
+            "INSERT INTO historial_contrasenas (usuario_id, password_hash) VALUES (%s, %s)",
+            (usuario_id, hash_actual),
+        )
+        cursor.execute(
+            "UPDATE usuarios SET password_hash = %s WHERE id = %s",
+            (nuevo_hash, usuario_id),
+        )
+        connection.commit()
+    except mysql.connector.Error:
+        app.logger.exception("No se pudo cambiar la contraseña")
+        return jsonify({"error": "No se pudo cambiar la contraseña en este momento."}), 500
+    finally:
+        if cursor is not None:
+            cursor.close()
+        if connection is not None:
+            connection.close()
+
+    return jsonify({"mensaje": "La contraseña se cambió correctamente."}), 200
 
 
 @app.post("/chat")
