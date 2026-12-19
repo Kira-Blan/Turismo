@@ -64,7 +64,7 @@ nav {
     list-style-type: none;
     margin: 0;
     padding: 0;
-    
+    align-self: center;
 }
 
 .menu>li {
@@ -152,7 +152,7 @@ nav {
 
 @media (min-width: 993px) {
     .menu {
-        margin-left: auto;
+        margin: auto;
     }
 }
 
@@ -166,7 +166,7 @@ a {
 
 .logueo {
     display: flex;
-    margin-right: 0;
+    margin-right: 2rem;
     align-items: start;       
 }
 
@@ -187,16 +187,15 @@ a {
 .registro a,
 .inicio_sesion a {
     color: #e8604c;
-    font-size: medium;
-    font-weight: 400;     
+    font-size: 1.3rem;
+    font-weight: 500;     
 }
 
 .registro a:hover,
 .inicio_sesion a:hover {
     padding: 1rem;
-    background-color: orange;
-    border-radius: 1.5em;
-    zoom: 1;
+    border: 3px solid orange;
+    border-radius: 1.5em;    
 }
 
 #video_ppal {
@@ -214,10 +213,10 @@ a {
     object-fit: cover;
 }
 
-p.jujuy {
+.jujuy p {
     position: absolute;
     top: 50%;
-    left: 50%;
+    left: 0;
     transform: translateY(-50%);
     width: 100%;
     font-size: 5vw;    
@@ -245,7 +244,8 @@ h2 {
     font-size: 3rem;
     font-weight: 5rem bold;   
     text-align: center;
-    margin-top: 11rem;
+    margin-top: 7rem;
+    color: white;
 }
 
 h3 {    
@@ -259,7 +259,7 @@ h3 {
 
 .sponsors {
     height: 100%;
-    margin-top: 15rem;
+    margin: 10rem auto;
 }
 
 .boxContainer {
@@ -456,11 +456,15 @@ h4 {
 
 .column ul {
     list-style-type: none;
+    margin: 0 0 1rem;
+    padding-left: 2rem;
     padding-bottom: 1rem;      
 }
 
 #contact {        
     font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.2;
     margin: 2rem 0 0.5rem 2rem ;
     justify-items: left;
 }
