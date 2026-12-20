@@ -1034,7 +1034,7 @@ h4 {
     font-size: 1rem;
 }
 
-#container_promos {
+#container_paquetes {
     width: 100%;
     height: fit-content;    
     margin: auto;
@@ -1131,7 +1131,7 @@ h4 {
         padding-bottom: 2em;
     } 
 
-     #container_promos {
+     #container_paquetes {
         width: 80%;
         margin: 1rem 0;
         display: grid;

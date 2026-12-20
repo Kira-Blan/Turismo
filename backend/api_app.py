@@ -33,16 +33,16 @@ informacion_turistica_path = (
     / "informacion_turistica.json"
 )
 
-INSTRUCCIONES_ASISTENTE = """Eres el asistente virtual de 13 Turismo.
+INSTRUCCIONES_ASISTENTE = """Eres el asistente virtual de Turismo.
 Responde siempre en español, con un tono amable y claro.
-Responde sobre las promociones, los medios de pago y los horarios de atención
+Responde sobre las promociones, paquetes, los medios de pago y los horarios de atención
 usando solamente los datos oficiales incluidos en el contexto de esta consulta.
 No inventes precios, disponibilidad, vigencia, condiciones ni servicios.
 Si falta un dato, dilo claramente y ofrece el enlace de WhatsApp para consultar
 con un asesor. Si el usuario pide hablar con un asesor, indícale que use el enlace
 de WhatsApp disponible en el chat; no afirmes que ya lo contactaste.
 No solicites datos de tarjetas, claves ni información bancaria.
-Para temas ajenos a 13 Turismo, responde brevemente que solo puedes ayudar con
+Para temas ajenos a Turismo, responde brevemente que solo puedes ayudar con
 información turística y de atención de la agencia."""
 
 
@@ -476,7 +476,7 @@ def chat():
             model=modelo,
             system_instruction=INSTRUCCIONES_ASISTENTE,
             input=(
-                f"Información oficial de 13 Turismo:\n{contexto}\n\n"
+                f"Información oficial de Turismo:\n{contexto}\n\n"
                 f"Consulta del visitante:\n{pregunta.strip()}"
             )
         )

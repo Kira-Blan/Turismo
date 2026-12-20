@@ -4,154 +4,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="Assets/css/style.css">
-
-    <link rel="apple-touch-icon" sizes="180x180" href="./Assets/imagenes/apple-touch-icon.png">
-    <link rel="shortcut icon" sizes="16x16" href="./Assets/imagenes/logo_turismo.ico" type="image/x-icon">
-    <link rel="icon" type="image/png" sizes="32x32" href="./Assets/imagenes/logo_turismo.ico">
-    <link rel="icon" type="image/png" sizes="16x16" href="./Assets/imagenes/logo_turismo.ico">
+    <link rel="stylesheet" href="./Assets/css/style.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="shortcut icon" href="./Assets/imagenes/logo_turismo.ico" type="image/x-icon">    
+    <link rel="icon" type="image/png" sizes="512x512" href="/frontend/Assets/imagenes/android-chrome-512x512.png"> 
     <link rel="manifest" href="/site.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
     <script src="https://kit.fontawesome.com/2e9e3e980e.js" crossorigin="anonymous"></script>
-
-
+    <script src="./Assets/js/asistente.js" defer></script>
     <meta name="viewport" content="width=device-width" />
     <meta name="viewport" content="width=device-width, maximum-scale=2" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-
     <title>Turismo</title>
 </head>
 
 <body>
     <header>
         <nav>
-            <div>
-                <section class="top-nav">
-                    <div>
-                        <a href="./index.html"><img src="./Assets/imagenes/logo_turismo.ico" id="logo-nav"></a>
-                    </div>
-                    <input id="menu-toggle" type="checkbox" />
-                    <label class='menu-button-container' for="menu-toggle">
-                        <div class='menu-button'></div>
-                    </label>
-                    <ul class="menu">
-                        <li><a href="./quienes-somos.html">Quienes somos</a></li>
-                        <li><a href="./Circuitos.html">Circuitos</a></li>
-                        <li><a href="./index.html#promociones">Promociones</a></li>
-                        <li><a href="./contactanos.html" id="contactanos">Contacto</a></li>
-                    </ul>
-
-                    <div class="logueo">
-                        <button class="registro"><a href="./template/login.html?mode=register" target="_blank">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="#e8604c" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
-                                    <path d="M16 19h6" />
-                                    <path d="M19 16v6" />
-                                    <path d="M6 21v-2a4 4 0 0 1 4 -4h4" />
-                                </svg> Registrarse</button>
-                        
-                        <button class="inicio_sesion"><a href="./template/login.html?mode=login" target="_blank"><svg <svg
-                                    xmlns="http://www.w3.org/2000/svg" class="icon-lock" width="28" height="28"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="#e8604c" fill="none"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                    <path d="M12 3c7.2 0 9 1.8 9 9s-1.8 9 -9 9s-9 -1.8 -9 -9s1.8 -9 9 -9z" />
-                                    <path
-                                        d="M8 11m0 1a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1z" />
-                                    <path d="M10 11v-2a2 2 0 1 1 4 0v2" />
-                                </svg> Iniciar Sesión</a></button>
-                    </div>
-                </section>
-               
-            </div>
-        </nav>
-    </header>
-
-    <main>
+            <section class="top-nav">
+                <div>
+                    <a href="./index.html"><img src="./Assets/imagenes/logo_turismo.ico" id="logo-nav"></a>
+                </div>
+                <input id="menu-toggle" type="checkbox" />
+                <label class='menu-button-container' for="menu-toggle">
+                    <div class='menu-button'></div>
+                </label>
+                <ul class="menu">
+                    <li><a href="./index.html">Inicio</a></li>
+                    <li><a href="./Circuitos.html">Circuitos</a></li>
+                    <li><a href="./index.html#paquetes">Paquetes</a></li>
+                    <li><a href="./contactanos.html" id="contactanos">Contacto</a></li>
+                </ul>
+                <div class="logueo">
+                    <button class="registro"><a href="login.html" target="_blank">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="#e8604c" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+                                <path d="M16 19h6" />
+                                <path d="M19 16v6" />
+                                <path d="M6 21v-2a4 4 0 0 1 4 -4h4" />
+                            </svg> Registrarse</a></button>
+                </div>
+            </section>
+        
         <section class="nosotros">
             <div class="banner">
                 <img src="./Assets/imagenes/banner_nosotros.png" alt="">
             </div>
-            <div class="contenedor-presentacion">
-                <h3 class="tituloPresentacion">Sobre nosotros</h3>
-                <br>
-                <p>En Turismo combinamos el respaldo y los beneficios de una gran organización con la atención cercana y
-                    personalizada de una agencia de viajes atendida por sus dueños. Somos un equipo de profesionales con
-                    experiencia, y esa combinación nos permite ofrecer un servicio innovador y eficiente.
+            </nav>
+    </header>
+    <main>
+        <div class="contenedor-presentacion">
+            <h3 class="tituloPresentacion">Sobre nosotros</h3>
+            <br>
+            <p>En Turismo combinamos el respaldo y los beneficios de una gran organización con la atención cercana y
+                personalizada de una agencia de viajes atendida por sus dueños. Somos un equipo de profesionales con
+                experiencia, y esa combinación nos permite ofrecer un servicio innovador y eficiente.
 
-                    Sabemos que el mercado turístico cambia constantemente. Por eso creamos una unidad de negocios con
-                    una
-                    metodología innovadora, respaldada por una fuerte inversión en tecnología y capacitación, para
-                    anticiparnos a las nuevas necesidades de quienes viajan.
+                Sabemos que el mercado turístico cambia constantemente. Por eso creamos una unidad de negocios con
+                una
+                metodología innovadora, respaldada por una fuerte inversión en tecnología y capacitación, para
+                anticiparnos a las nuevas necesidades de quienes viajan.
 
-                    Estamos convencidos de que la calidad de nuestro servicio es nuestra mejor herramienta. Nos
-                    distinguen
-                    la excelencia de nuestros productos, nuestros precios competitivos y el profesionalismo de nuestro
-                    equipo.</p>
-                <br><br>
+                Estamos convencidos de que la calidad de nuestro servicio es nuestra mejor herramienta. Nos
+                distinguen
+                la excelencia de nuestros productos, nuestros precios competitivos y el profesionalismo de nuestro
+                equipo.</p>
+            <br><br>
 
-                <h3 class="tituloPresentacion">Nuestros servicios</h3>
-                <br>
+            <h3 class="tituloPresentacion">Nuestros servicios</h3>
+            <br>
 
-                <p>Viajes vacacionales personalizados, con propuestas especiales en destinos nacionales, pensadas para
-                    un viajero exigente que busca confort y experiencias únicas.
-                    Turismo corporativo, con un área especializada en viajes de negocios, contando entre nuestros
-                    clientes a importantes empresas nacionales y internacionales.
-                    Turismo receptivo, para viajeros internacionales que visitan Argentina, con atención bilingüe y
-                    servicios a medida.
-                    Peregrinaciones y turismo religioso, con salidas grupales a destinos de fe como la Basílica de
-                    Luján.
-                    Viajes a eventos deportivos y culturales, ferias y más, con gestión integral y atención VIP.</p>
-                <br><br>
+            <p>Viajes vacacionales personalizados, con propuestas especiales en destinos nacionales, pensadas para
+                un viajero exigente que busca confort y experiencias únicas.
+                Turismo corporativo, con un área especializada en viajes de negocios, contando entre nuestros
+                clientes a importantes empresas nacionales y internacionales.
+                Turismo receptivo, para viajeros internacionales que visitan Argentina, con atención bilingüe y
+                servicios a medida.
+                Peregrinaciones y turismo religioso, con salidas grupales a destinos de fe como la Basílica de
+                Luján.
+                Viajes a eventos deportivos y culturales, ferias y más, con gestión integral y atención VIP.</p>
+            <br><br>
 
-                <h3 class="tituloPresentacion">Atención multicanal</h3>
-                <br>
+            <h3 class="tituloPresentacion">Atención multicanal</h3>
+            <br>
 
-                <p>La atención al cliente es uno de nuestros pilares: trabajamos con una estrategia multicanal que
-                    incluye comunicación a través de nuestra web, WhatsApp, redes sociales y nuestra oficina física
-                    en Villa Devoto.
+            <p>La atención al cliente es uno de nuestros pilares: trabajamos con una estrategia multicanal que
+                incluye comunicación a través de nuestra web, WhatsApp, redes sociales y nuestra oficina física
+                en Villa Devoto.
 
-                    Así, estés donde estés, siempre podés contar con nosotros.
-                    En Columbia Viajes sabemos que cada viaje es único.</p>
+                Así, estés donde estés, siempre podés contar con nosotros.</p>
+            <br>
+
+            <p>En Turismo estamos convencidos que la calidad de servicios que brindamos es nuestra herramienta más
+                competitiva. Previendo los signos de los tiempos actuales y adecuándonos a las exigencias cambiantes
+                del mercado turístico, creamos una unidad de negocios con una metodología innovadora.También hemos
+                sumado una fuerte inversión en tecnología y capacitación para briondarle a nuestros clientes la
+                mejor atención, ya que sabemos que cada experiencia de viaje es única.</p>
 
 
-                <p>En GRUPO 13 estamos convencidos que la calidad de servicios que brindamos es nuestra herramienta más
-                    competitiva.Previendo los signos de los tiempos actuales y adecuándonos a las exigencias cambiantes
-                    del
-                    mercado turístico, creamos una unidad de negocios con una metodología innovadora a la que sumamos
-                    una
-                    fuerte
-                    inversión en tecnología y capacitación.</p>
-
-                <p>Nos diferenciamos gracias a la excelencia de nuestros productos, nuestros precios competitivos y el
-                    profesionalismo de nuestro personal.</p>
-            </div>
+        </div>
         </section>
-
-        <!-- <div class="conteiner">
-
-            <ul id="Footer Social">
-                <li>
-                    <a target="_blank" href="https://www.facebook.com">
-                        <i class="fab fa-facebook-f">
-                            <a href="https://www.flaticon.es/iconos-gratis/facebook" title="facebook iconos"></a>
-                        </i>
-                        <a href="https://www.flaticon.es/iconos-gratis/instagram" title="instagram iconos"></a>
-                    </a>
-                </li>
-            </ul>
-        </div> -->
     </main>
-    <div>
-
-
-    </div>
     <footer>
         <div class="footer-container">
             <div class="infored">
@@ -159,32 +116,66 @@
                 <div class="column">
                     <h5 id="contact">CONTACTO</h5>
                     <ul>
-                        <li>Av.Mosconi 3333, 9° A (1419)</li>
+                        <li>Av.Mosconi 1234, 9° A (1419)</li>
                         <li>Buenos Aires, Argentina</li>
-                        <li>Tel: 54 11 7878 1313</li>
-                        <li>Email: 13turismo@ejemplo.com</li>
+                        <li>Tel: +54 9 11 1234 5678</li>
+                        <li>Email: turismo@ejemplo.com</li>
                     </ul>
                 </div>
             </div>
-            <div class="footer-socials">
-                <div class="whatsapp">
-                    <img src="./Assets/imagenes/whatsapp.png" alt="">
-                </div>
+            <div class="footer-socials">                
                 <div class="redes-container">
                     <ul>
+                        <li><a href="https://web.whatsapp.com/" class="whatsapp" target="_blank"><i
+                                    class="fa-brands fa-whatsapp"></i></a></li>
                         <li><a href="https://www.facebook.com/" class="facebook" target="_blank"><i
                                     class="fa-brands fa-facebook-f fa-xs"></i></a></li>
                         <li><a href="https://www.instagram.com/" class="instagram" target="_blank"><i
                                     class="fa-brands fa-instagram"></i></a></li>
-                        <li><a href="https://twitter.com/" class="twitter" target="_blank"><i
+                        <li><a href="https://twitter.com/" class="x" target="_blank"><i
                                     class="fa-brands fa-x-twitter fa-xs"></i></a>
                         </li>
                     </ul>
                 </div>
-            </div>
+            </div>            
         </div>
         <div class="foot">
             <p>&copy 2026 Turismo</p>
+        </div>
+        <div id="assistant-widget">
+            <button id="assistant-toggle" type="button" aria-expanded="false" aria-controls="assistant-panel">
+                <span class="assistant-avatar" aria-hidden="true">
+                    <i class="fa-solid fa-robot"></i>
+                </span>
+                <span>Asistente virtual</span>
+            </button>
+
+            <section id="assistant-panel" aria-label="Asistente de Turismo" hidden>
+                <header class="assistant-header">
+                    <span class="assistant-avatar" aria-hidden="true">
+                        <i class="fa-solid fa-robot"></i>
+                    </span>
+                    <div class="assistant-heading">
+                        <h2>Asistente de Turismo</h2>
+                        <p>Listo para ayudarte</p>
+                    </div>
+                    <button id="assistant-close" type="button" aria-label="Cerrar asistente">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </header>
+                <div id="assistant-messages" aria-live="polite">
+                    <p class="assistant-message">¡Hola! ¿En qué puedo ayudarte con tu viaje?</p>
+                </div>
+
+                <form id="assistant-form">
+                    <label for="assistant-input">Tu consulta</label>
+                    <input id="assistant-input" type="text" maxlength="2000" placeholder="Escribe tu pregunta..." required>
+                    <button type="submit">Enviar</button>
+                </form>
+                <a id="assistant-whatsapp" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">
+                    Hablar con un asesor por WhatsApp
+                </a>
+            </section>
         </div>
     </footer>
 
