@@ -65,12 +65,15 @@ if (assistantForm && assistantInput && assistantMessages) {
         }
 
         const loadingMessage = addMessage("Buscando información...", "assistant");
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), 35000);
 
         try {
             const response = await fetch("http://127.0.0.1:5000/chat", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ message: question })
+                body: JSON.stringify({ message: question }),
+                signal: controller.signal
             });
             const result = await response.json();
 
@@ -94,11 +97,12 @@ if (assistantForm && assistantInput && assistantMessages) {
         } catch (error) {
             console.error("No se pudo completar la consulta al asistente.", error);
             loadingMessage.remove();
-            addMessage(
-                "No pude conectarme con el asistente. Verifica que el servidor esté activo e inténtalo nuevamente.",
-                "assistant"
-            );
+            addMessage(error && error.name === "AbortError"
+                ? "La consulta está tardando más de lo esperado. Inténtalo nuevamente en unos momentos."
+                : "No pude conectarme con el asistente. Verifica que el servidor esté activo e inténtalo nuevamente.",
+                "assistant");
         } finally {
+            window.clearTimeout(timeoutId);
             if (sendButton) {
                 sendButton.disabled = false;
             }

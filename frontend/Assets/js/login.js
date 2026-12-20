@@ -143,15 +143,22 @@ authForm.addEventListener("submit", async (event) => {
             throw new Error(result.error || "No se pudo completar la operación.");
         }
 
-        authMessage.textContent = result.mensaje;
+       authMessage.textContent = result.mensaje;
+
         if (mode === "change-password") {
             currentPasswordField.value = "";
             passwordField.value = "";
         } else {
+            const destino = mode === "login"
+                && result.usuario
+                && result.usuario.rol === "admin"
+                ? "http://127.0.0.1:5000/admin"
+                : "./index.html";
+
             window.setTimeout(() => {
-                window.location.assign("./index.html");
+                window.location.assign(destino);
             }, 700);
-        }
+        }   
     } catch (error) {
         authMessage.textContent = error instanceof Error
             ? error.message

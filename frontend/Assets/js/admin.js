@@ -1,5 +1,52 @@
+const adminApiUrl = "http://127.0.0.1:5000/api";
+const usuarioAdmin = document.getElementById("admin-usuario");
+const botonCerrarSesion = document.querySelector(".cerrar-sesion");
+
+if (usuarioAdmin) {
+  fetch(`${adminApiUrl}/me`, { credentials: "include" })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error("No se pudo consultar la sesión.");
+      }
+      return response.json();
+    })
+    .then(({ usuario }) => {
+      if (!usuario) {
+        window.location.assign("/login?mode=login");
+        return;
+      }
+      usuarioAdmin.textContent = `Hola, ${usuario.nombre}!`;
+    })
+    .catch(error => {
+      usuarioAdmin.textContent = "No se pudo cargar el usuario.";
+      console.error(error);
+    });
+}
+
+if (botonCerrarSesion) {
+  botonCerrarSesion.addEventListener("click", async () => {
+    botonCerrarSesion.disabled = true;
+
+    try {
+      const response = await fetch(`${adminApiUrl}/logout`, {
+        method: "POST",
+        credentials: "include",
+      });
+      if (!response.ok) {
+        throw new Error("No se pudo cerrar la sesión.");
+      }
+      window.location.assign("/login?mode=login");
+    } catch (error) {
+      console.error(error);
+      botonCerrarSesion.disabled = false;
+    }
+  });
+}
+
 document.getElementById('btnTraerMensajes').addEventListener('click', () => {
-    fetch('https://avatardem.pythonanywhere.com/mensajes')
+    fetch("http://127.0.0.1:5000/api/admin/mensajes", {
+      credentials: "include",
+    })
       .then(response => response.json())
       .then(datos => {
         console.log("datos", datos)
@@ -15,7 +62,7 @@ document.getElementById('btnTraerMensajes').addEventListener('click', () => {
             <td>${dato.email}</td>
             <td>${dato.asunto}</td>
             <td>${dato.fecha_envio}</td>
-            <td>${dato.mensaje}</td>
+            <td>${dato.consulta}</td>
             <td>${dato.leido}</td>
           `;
           tablaBody.appendChild(fila);
@@ -36,9 +83,10 @@ document.getElementById('formularioContacto').addEventListener('submit', functio
     const formData = new FormData();
     formData.append('gestion', gestion); // Agregar el detalle a los datos del formulario
 
-    fetch(`https://avatardem.pythonanywhere.com/mensajes/${id}`, {
+    fetch(`http://127.0.0.1:5000/api/admin/mensajes/${id}`, {
       method: 'PUT',
-      body: formData
+      body: formData,
+      credentials: "include"
     })
     .then(response => response.json())
     .then(data => {

@@ -1,10 +1,10 @@
 #--------------------------------------------------------------------
 # Instalar con pip install Flask
-from flask import Flask, jsonify, request, session
+from flask import Flask, jsonify, request, session, Blueprint, render_template, redirect
+from functools import wraps
 
 # Instalar con pip install flask-cors
 from flask_cors import CORS
-
 
 # Instalar con pip install mysql-connector-python
 import mysql.connector
@@ -20,10 +20,15 @@ import time, datetime
 from pathlib import Path
 from dotenv import load_dotenv
 from google import genai
-from google.genai import errors
+from google.genai import _interactions as interactions_errors
+from google.genai import errors, types
+
+#---------------------------------------------------------------------
+
+
 
 load_dotenv(Path(__file__).with_name(".env"))
-gemini = genai.Client()
+gemini = genai.Client(http_options=types.HttpOptions(timeout=30000))
 modelo = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 informacion_turistica_path = (
     Path(__file__).resolve().parent.parent
@@ -46,7 +51,14 @@ Para temas ajenos a Turismo, responde brevemente que solo puedes ayudar con
 información turística y de atención de la agencia."""
 
 
-app = Flask(__name__)
+frontend_dir = Path(__file__).resolve().parent.parent / "frontend"
+
+app = Flask(
+    __name__,
+    template_folder=str(frontend_dir),
+    static_folder=str(frontend_dir / "Assets"),
+    static_url_path="/Assets",
+)
 
 app.config.update(
     SECRET_KEY=os.getenv("FLASK_SECRET_KEY") or secrets.token_urlsafe(32),
@@ -119,7 +131,7 @@ class Mensaje:
             asunto varchar(60) NOT NULL,
             consulta varchar(500) NOT NULL,
             fecha_envio datetime NOT NULL,
-            leido tinyint(1) NOT NULL,
+            leido tinyint(1) NOT NULL DEFAULT 0,
             gestion varchar(500) DEFAULT NULL,
             fecha_gestion datetime DEFAULT NULL,
             PRIMARY KEY(`id`)
@@ -131,16 +143,24 @@ class Mensaje:
             apellido VARCHAR(100) NOT NULL,
             email VARCHAR(254) NOT NULL,
             password_hash VARCHAR(255) NOT NULL,
+            rol ENUM('cliente', 'admin') NOT NULL DEFAULT 'cliente',
             creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
             PRIMARY KEY (id),
             UNIQUE KEY uq_usuarios_email (email)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
             ''')
+        
         self.cursor.execute("SHOW COLUMNS FROM usuarios LIKE 'apellido'")
         if self.cursor.fetchone() is None:
             self.cursor.execute(
                 "ALTER TABLE usuarios ADD COLUMN apellido VARCHAR(100) NOT NULL DEFAULT '' AFTER nombre"
             )
+
+        self.cursor.execute("SHOW COLUMNS FROM usuarios LIKE 'rol'")
+        if self.cursor.fetchone() is None:
+            self.cursor.execute(
+                "ALTER TABLE usuarios ADD COLUMN rol ENUM('cliente', 'admin') NOT NULL DEFAULT 'cliente' AFTER password_hash"
+                        )
         self.cursor.execute('''CREATE TABLE IF NOT EXISTS historial_contrasenas (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             usuario_id BIGINT UNSIGNED NOT NULL,
@@ -205,13 +225,46 @@ mensaje = Mensaje(
     database=DB_NAME,
 )
 
+#--------------------------------------------------------------------
+admin_bp = Blueprint("admin", __name__, url_prefix="/api/admin")
+
+
+def requiere_admin(funcion):
+    @wraps(funcion)
+    def protegida(*args, **kwargs):
+        if not session.get("user_id"):
+            return jsonify({"error": "Inicia sesión."}), 401
+        if session.get("user_role") != "admin":
+            return jsonify({"error": "Acceso solo para administradores."}), 403
+        return funcion(*args, **kwargs)
+
+    return protegida
 
 
 #--------------------------------------------------------------------
-@app.route("/mensajes", methods=["GET"])
-def listar_mensajes():
-    respuesta = mensaje.listar_mensajes()
-    return jsonify(respuesta)
+@app.get("/login")
+def pagina_login():
+    return render_template("login.html")
+
+
+#--------------------------------------------------------------------
+@app.get("/admin")
+def pagina_admin():
+    if not session.get("user_id"):
+        return redirect("/login?mode=login")
+
+    if session.get("user_role") != "admin":
+        return jsonify({"error": "Acceso solo para administradores."}), 403
+
+    return render_template("admin.html")
+
+
+
+#--------------------------------------------------------------------
+@admin_bp.get("/mensajes")
+@requiere_admin
+def listar_mensajes_admin():
+    return jsonify(mensaje.listar_mensajes())
 
 
 #--------------------------------------------------------------------
@@ -228,18 +281,20 @@ def agregar_mensaje():
         return jsonify({"mensaje": "Mensaje agregado"}), 201
     else:
         return jsonify({"mensaje": "No fue posible registrar el mensaje"}), 400
+    
 
 #--------------------------------------------------------------------
-@app.route("/mensajes/<int:id>", methods=["PUT"])
-def responder_mensaje(id):
-    #Recojo los datos del form
+@admin_bp.put("/mensajes/<int:id>")
+@requiere_admin
+def gestionar_mensaje_admin(id):
     gestion = request.form.get("gestion")
-    
-    if mensaje.responder_mensaje(id, gestion):
-        return jsonify({"mensaje": "Mensaje modificado"}), 200
-    else:
-        return jsonify({"mensaje": "Mensaje no encontrado"}), 403
+    if not gestion:
+        return jsonify({"error": "Ingresa el detalle de gestión."}), 400
 
+    if mensaje.responder_mensaje(id, gestion):
+        return jsonify({"mensaje": "Mensaje actualizado."}), 200
+
+    return jsonify({"error": "Mensaje no encontrado."}), 404
 
 def validar_contrasena(password):
     if not isinstance(password, str) or not 8 <= len(password) <= 128:
@@ -253,6 +308,7 @@ def validar_contrasena(password):
     return None
 
 
+#--------------------------------------------------------------------
 @app.post("/api/register")
 def registrar_usuario():
     datos = request.get_json(silent=True)
@@ -289,7 +345,8 @@ def registrar_usuario():
         connection = conectar_base_datos()
         cursor = connection.cursor()
         cursor.execute(
-            "INSERT INTO usuarios (nombre, apellido, email, password_hash) VALUES (%s, %s, %s, %s)",
+            "INSERT INTO usuarios (nombre, apellido, email, password_hash) "
+            "VALUES (%s, %s, %s, %s)",
             (nombre, apellido, email, password_hash),
         )
         connection.commit()
@@ -310,7 +367,9 @@ def registrar_usuario():
 
     session.clear()
     session["user_id"] = usuario_id
+    session["user_role"] = "cliente"
     session["user_name"] = f"{nombre} {apellido}"
+    session["user_first_name"] = nombre
     return jsonify({
         "mensaje": "Cuenta creada correctamente.",
         "usuario": {
@@ -322,6 +381,7 @@ def registrar_usuario():
     }), 201
 
 
+#--------------------------------------------------------------------
 @app.post("/api/login")
 def iniciar_sesion():
     datos = request.get_json(silent=True)
@@ -344,7 +404,7 @@ def iniciar_sesion():
         connection = conectar_base_datos()
         cursor = connection.cursor(dictionary=True)
         cursor.execute(
-            "SELECT id, nombre, apellido, email, password_hash FROM usuarios WHERE email = %s",
+            "SELECT id, nombre, apellido, email, password_hash, rol FROM usuarios WHERE email = %s",
             (email.strip().lower(),),
         )
         usuario = cursor.fetchone()
@@ -362,7 +422,9 @@ def iniciar_sesion():
 
     session.clear()
     session["user_id"] = usuario["id"]
+    session["user_role"] = usuario["rol"]
     session["user_name"] = f"{usuario['nombre']} {usuario['apellido']}".strip()
+    session["user_first_name"] = usuario["nombre"]
     return jsonify({
         "mensaje": "Inicio de sesión correcto.",
         "usuario": {
@@ -370,10 +432,12 @@ def iniciar_sesion():
             "nombre": usuario["nombre"],
             "apellido": usuario["apellido"],
             "email": usuario["email"],
+            "rol": usuario["rol"],
         },
     }), 200
 
 
+#--------------------------------------------------------------------
 @app.post("/api/change-password")
 def cambiar_contrasena():
     usuario_id = session.get("user_id")
@@ -451,6 +515,7 @@ def cambiar_contrasena():
     return jsonify({"mensaje": "La contraseña se cambió correctamente."}), 200
 
 
+#--------------------------------------------------------------------
 @app.post("/chat")
 def chat():
     data = request.get_json(silent=True) or {}
@@ -480,11 +545,41 @@ def chat():
                 f"Consulta del visitante:\n{pregunta.strip()}"
             )
         )
-    except errors.APIError:
+    except interactions_errors.APITimeoutError:
+        app.logger.exception("Se agotó el tiempo de espera al consultar Gemini")
+        return (
+            jsonify(
+                {"error": "El asistente está tardando demasiado. Inténtalo nuevamente."}
+            ),
+            504,
+        )
+    except (errors.APIError, interactions_errors.APIError):
         app.logger.exception("Falló la consulta a Gemini")
         return jsonify({"error": "El asistente no pudo responder ahora."}), 502
 
     return jsonify({"reply": respuesta.output_text}), 200
+
+
+#--------------------------------------------------------------------
+@app.get("/api/me")
+def usuario_actual():
+    nombre = session.get("user_first_name")
+
+    if not session.get("user_id") or not nombre:
+        return jsonify({"usuario": None}), 200
+
+    return jsonify({"usuario": {"nombre": nombre}}), 200
+
+
+#--------------------------------------------------------------------
+@app.post("/api/logout")
+def cerrar_sesion():
+    session.clear()
+    return jsonify({"mensaje": "Sesión cerrada."}), 200
+
+
+#--------------------------------------------------------------------
+app.register_blueprint(admin_bp)
 
 
 # mensaje.enviar_mensaje("Tucho", "tucho@gmail.com", "123456789", "Ahora si", "Esta consulta es para ver la conexion a la base de datos")

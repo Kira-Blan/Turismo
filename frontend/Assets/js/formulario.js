@@ -1,35 +1,60 @@
-document.getElementById('contactForm').addEventListener('submit', function(event) {
-    event.preventDefault(); // Prevenir el envío por defecto del formulario
-    
-    // Obtener los datos del formulario
-    const formData = new FormData(document.getElementById('contactForm'));
+const contactoForm = document.getElementById("contactForm");
+const mensajeEstado = document.getElementById("mensajeEnviado");
+const contactApiUrl = "http://127.0.0.1:5000/mensajes";
 
-    // Realizar el envío utilizando fetch
-    fetch('https://avatardem.pythonanywhere.com/mensajes', {
-    method: 'POST',
-    body: formData
-    })
-    .then(response => {
-    if (response.ok) {
-        // Ocultar formulario
-        document.getElementById('contactForm').style.display = 'none'; 
-        // Mostrar el mensaje de "Datos enviados"
-        document.getElementById('mensajeEnviado').style.display = 'block';
-        
-        // Reiniciar el formulario después de 2 segundos (puedes ajustar el tiempo)
-        setTimeout(function() {
-        // Ocultar formulario
-        document.getElementById('contactForm').reset();
-        document.getElementById('contactForm').style.display = 'block'; 
-        document.getElementById('mensajeEnviado').style.display = 'none';
-        }, 2000);
-    } else {
-        throw new Error('Error al enviar los datos');
-    }
-    })
-    .catch(error => {
-    console.error('Error:', error);
+if (contactoForm && mensajeEstado) {
+    contactoForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        mensajeEstado.hidden = true;
+        mensajeEstado.classList.remove("error");
+
+        const botonEnviar = contactoForm.querySelector('button[type="submit"]');
+        const datos = new FormData(contactoForm);
+        const nombre = [datos.get("nombre"), datos.get("apellido")]
+            .filter((parte) => typeof parte === "string")
+            .map((parte) => parte.trim())
+            .filter(Boolean)
+            .join(" ");
+        datos.set("nombre", nombre);
+        datos.delete("apellido");
+
+        if (botonEnviar) {
+            botonEnviar.disabled = true;
+        }
+
+        try {
+            const response = await fetch(contactApiUrl, {
+                method: "POST",
+                body: datos,
+            });
+
+            let resultado;
+            try {
+                resultado = await response.json();
+            } catch {
+                throw new Error("El servidor devolvió una respuesta inválida.");
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    resultado.error
+                    || resultado.mensaje
+                    || "No se pudo enviar el mensaje.",
+                );
+            }
+
+            contactoForm.reset();
+            mensajeEstado.textContent = "Tu mensaje se envió correctamente.";
+        } catch (error) {
+            mensajeEstado.textContent = error instanceof Error
+                ? error.message
+                : "No se pudo conectar con el servidor.";
+            mensajeEstado.classList.add("error");
+        } finally {
+            mensajeEstado.hidden = false;
+            if (botonEnviar) {
+                botonEnviar.disabled = false;
+            }
+        }
     });
-});
-
-
+}
