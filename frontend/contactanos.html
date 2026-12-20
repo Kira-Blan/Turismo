@@ -13,7 +13,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300&display=swap" rel="stylesheet">
   <script src="https://kit.fontawesome.com/2e9e3e980e.js" crossorigin="anonymous"></script>
+  <script src="./Assets/js/sesion.js" defer></script>
   <script src="./Assets/js/asistente.js" defer></script>
+  <script src="./Assets/js/formulario.js" defer></script>
   <meta name="viewport" content="width=device-width" />
   <meta name="viewport" content="width=device-width, maximum-scale=2" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -47,7 +49,8 @@
                                     <path d="M16 19h6" />
                                     <path d="M19 16v6" />
                                     <path d="M6 21v-2a4 4 0 0 1 4 -4h4" />
-                                </svg> Registrarse</a></button>                                  
+                                </svg> Registrarse</a></button>
+                        <button class="cerrar-sesion" type="button" hidden>Cerrar sesión</button>
                     </div>
                 </section>
             </div>
@@ -58,40 +61,41 @@
     <div class="formulario">
       <h1>Formulario de contacto</h1>
       <h3>Dejanos tu consulta y nos pondremos en contacto a la brevedad</h3>
-      <form action="submeter-formulario.php" method="post">
+      <form id="contactForm" action="http://127.0.0.1:5000/mensajes" method="post">
         <p>          
-          <input type="text" name="introducir_nombre" id="nombre" required="obligatorio"
+          <input type="text" name="nombre" id="nombre" required="obligatorio"
             placeholder="Nombre" aria-required="true">
         </p>
         <p>          
-          <input type="text" name="introducir_apellido" id="apellido" required="obligatorio"
+          <input type="text" name="apellido" id="apellido" required="obligatorio"
             placeholder="Apellido" aria-required="true">
         </p>
         <p>          
-          <input type="email" name="introducir_email" id="email" required="obligatorio"
+          <input type="email" name="email" id="email" required="obligatorio"
             placeholder="Correo electrónico" aria-required="true">
         </p>
         <p>          
-          <input type="tel" name="introducir_telefono" id="telefono" placeholder="Teléfono" aria-required="true">
+          <input type="tel" name="telefono" id="telefono" placeholder="Teléfono" aria-required="true">
         </p>
         <p>          
-          <input type="text" name="introducir_asunto" id="assunto" required="obligatorio"
+          <input type="text" name="asunto" id="assunto" required="obligatorio"
             placeholder="Asunto" aria-required="true">
         </p>
         <p>         
-          <textarea name="introducir_mensaje" class="texto_mensaje" id="mensaje" required="obligatorio"
-            placeholder="Deja aquí tu comentario..." aria-required="true"></textarea></textarea>
+          <textarea name="consulta" class="texto_mensaje" id="mensaje" required="obligatorio"
+            placeholder="Deja aquí tu comentario..." aria-required="true"></textarea>
         </p>
         <button type="submit" name="enviar_formulario" id="enviar">
           <p>Enviar</p>
         </button>
-        <button type="submit" name="cancelar" id="cancelar">
+        <button type="reset" name="cancelar" id="cancelar">
           <p>Cancelar</p>
         </button>
         <p class="aviso">
           <span class="obligatorio"> * </span>los campos son obligatorios.
         </p>
       </form>
+      <p id="mensajeEnviado" class="mensaje-estado" role="status" aria-live="polite" hidden></p>
     </div>
   </div>  
 
