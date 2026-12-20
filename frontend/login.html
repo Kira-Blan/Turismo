@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">      
+    <link rel="shortcut icon" href="./Assets/imagenes/logo_turismo.ico" type="image/x-icon">  
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300&display=swap" rel="stylesheet">
+    <link rel="stylesheet"  href="./Assets/css/login.css">
+    <link rel="stylesheet" href="./Assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://kit.fontawesome.com/2e9e3e980e.js" crossorigin="anonymous"></script>
+    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, maximum-scale=2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>Turismo</title>
+</head>
+<body>
+    <div class="container">
+        <div class="form-contenido">
+            <h1 id="title">Registro</h1>
+            <form class="form-signin" id="authForm" novalidate>
+                <div class="input-group">
+                    <div class="input-field" id="nameInput">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="name" name="name" placeholder="Nombre" maxlength="100" autocomplete="name" required>
+                    </div>
+                    <div class="input-field" id="lastnameInput">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="lastname" name="lastname" placeholder="Apellido" maxlength="100" autocomplete="family-name" required>
+                    </div>
+                    <div class="input-field" id="emailInput">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="email" name="email" placeholder="Email" maxlength="254" autocomplete="email" required>
+                    </div>
+                    <div class="input-field" id="currentPasswordInput" style="display: none;">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="currentPassword" name="current_password" placeholder="Contraseña actual" autocomplete="current-password">
+                    </div>
+                    <div class="input-field">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder="Contraseña" autocomplete="current-password" maxlength="128" required>
+                    </div>
+                    <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
+                </div>
+                
+                <div class="btn-field">
+                    <button id="signUp" type="submit" value="register">Registrarse</button>
+                    <button id="signIn" type="submit" value="login" class="disable">Iniciar sesión</button>
+                    <button id="savePassword" type="submit" value="change-password" hidden>Guardar contraseña</button>
+                </div>
+                <div class="auth-actions">                                
+                    <button id="cancelChangePassword" type="button" hidden>Volver al inicio de sesión</button>
+                </div>
+            </form>
+            <p id="forgotPassword" class="olvido-password">¿Olvidaste tu contraseña?</p>
+        </div>
+    </div>
+    <script src="./Assets/js/login.js"></script>
+</body>
+</html>
