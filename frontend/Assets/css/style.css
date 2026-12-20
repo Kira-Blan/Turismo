@@ -14,6 +14,7 @@
 html {   
     margin: 0;
     background-color: #081426!important; 
+    scrollbar-width: none;
 }
 
 body {
@@ -51,8 +52,7 @@ nav {
     flex-direction: row;      
     width: 100%;
     height: 9rem;    
-    color:/* #FFF*/ #e8604c;
-    /*height: 80px;*/
+    color: #e8604c;
     padding-left: 0;
     align-items: center;
     padding-left: 5%;
@@ -167,23 +167,69 @@ a {
 .logueo {
     display: flex;
     margin-right: 2rem;
-    align-items: start;       
+    align-items: center;
+    gap: 0.75rem;    
 }
 
 .logueo a {
     text-decoration: none;
 }
 
-.registro, 
-.inicio_sesion {    
-    padding: 0;
-    background-color: transparent;
-    border-color: transparent;
-    font-style: oblique;
-    font-size: 0.1em;  
-     
+.sitio,
+.sitio:hover,
+.sitio:focus {
+    color: #e8604c;
+    text-decoration: none;
 }
 
+.inicio_sesion {
+    margin-right: 2rem;
+    border-radius: 1.5em; 
+    border: 2px solid #e8604c;    
+    font-style: oblique;
+    font-size: medium;
+    font-weight: bold;
+    color: #e8604c;
+    cursor: pointer;
+    background-color: transparent;
+}
+
+
+.inicio_sesion {
+    margin-right: 2rem;
+    border-radius: 1.5em; 
+    border: 2px solid #e8604c;        
+    font-size: large;
+    font-weight: bold;
+    color: #e8604c;
+    cursor: pointer;
+    background-color: transparent;
+    padding: 1rem;       
+}
+
+.sitio {
+    margin-right: 2rem;
+    border-radius: 1.5em; 
+    border: 2px solid blue;        
+    font-size: large;
+    font-weight: bold;
+    color: #829fd9;
+    cursor: pointer;
+    background-color: transparent;
+    padding: 1rem;       
+}
+
+.cerrar-sesion {
+     margin-right: 2rem;
+    border-radius: 1.5em; 
+    border: 2px solid red;        
+    font-size: large;
+    font-weight: bold;
+    color: #FF6B6B/*rgb(230, 73, 73)*/;
+    cursor: pointer;
+    background-color: transparent;
+    padding: 1rem;       
+}
 .registro a,
 .inicio_sesion a {
     color: #e8604c;
@@ -191,11 +237,30 @@ a {
     font-weight: 500;     
 }
 
-.registro a:hover,
-.inicio_sesion a:hover {
+.registro {
     padding: 1rem;
-    border: 3px solid orange;
-    border-radius: 1.5em;    
+    border: 2px solid #e8604c;
+    border-radius: 1.5em;
+    font-style: italic;
+    font-size: large;
+    font-weight: bold;
+    color: #e8604c;
+    cursor: pointer;
+    background-color: transparent;
+}
+
+.registro.autenticado {
+    padding: 0;
+    border: none;
+    cursor: default;
+}
+
+.registro:not(.autenticado):hover,
+.inicio_sesion:hover,
+.cerrar-sesion:hover,
+.sitio:hover {    
+    border-color: orange;    
+    color: #e8604c; 
 }
 
 #video_ppal {
@@ -247,12 +312,21 @@ section .lugares {
     margin-bottom: 3em;
 }
 
-h2 {
+h2, h1 {
     font-size: 3rem;
     font-weight: 5rem bold;   
     text-align: center;
     margin-top: 7rem;
     color: white;
+}
+
+h1 {
+    margin-bottom: 5rem;
+    font-weight: 600;
+}
+
+#tablaMensajes {
+    background-color:white;    
 }
 
 h3 {    
@@ -262,6 +336,11 @@ h3 {
     margin-top: 6rem;
     margin-left: 1rem;
     color: white;
+}
+
+.container h3 {
+    margin-left: 0;
+    width: fit-content;
 }
 
 .sponsors {
@@ -1046,7 +1125,7 @@ h4 {
     place-items: center;    
 }
 
-#pub {
+/*#pub {
     padding: 0.5rem;
     margin: 0.8rem;
     display: inline-block;
@@ -1058,7 +1137,7 @@ h4 {
 
 #img_pub {
     width: 100%;
-}
+}*/
 
 .a_promo,
 .a_promo:link,
@@ -1222,6 +1301,21 @@ h4 {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+}
+
+.top-nav-admin {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+    padding-right: 5%;
+}
+
+.top-nav-admin > .sitio,
+.top-nav-admin > .cerrar-sesion,
+.top-nav-admin > .logueo {
+    margin-right: 2rem; 
+    font-size: 600;  
 }
 
 @media screen and (max-width: 767px) {

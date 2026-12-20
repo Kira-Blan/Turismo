@@ -76,6 +76,14 @@
   color: #eee5c6;
 }
 
+.mensaje-estado {
+  color: #eee5c6;
+}
+
+.mensaje-estado.error {
+  color: #ff6b6b;
+}
+
 .formulario h1 {
   font-size: 2.4rem;
   text-align: center;
