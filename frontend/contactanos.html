@@ -5,68 +5,88 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="./Assets/css/contacto.css">
+  <link rel="stylesheet" href="./Assets/css/style.css">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="shortcut icon" href="imagenes.html/favicon-16x16.png" type="image/x-icon">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="shortcut icon" href="imagenes.html/favicon-16x16.png" type="image/x-icon">  
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/2e9e3e980e.js" crossorigin="anonymous"></script>
+  <script src="./Assets/js/asistente.js" defer></script>
   <meta name="viewport" content="width=device-width" />
   <meta name="viewport" content="width=device-width, maximum-scale=2" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <title>Grupo 13</title>
+  <title>Turismo</title>
 </head>
 
 <body>
-  <header> 
-    <title>Formulario de contacto</title>
-  </header>
+  <header>
+        <nav>
+            <div>
+                <section class="top-nav">
+                    <div id="logo-nav">
+                        <a href="index.html"><img src="./Assets/imagenes/Turismo_logo.png" id="logo-nav"></a>
+                    </div>
+                    <input id="menu-toggle" type="checkbox" />
+                    <label class='menu-button-container' for="menu-toggle">
+                        <div class='menu-button'></div>
+                    </label>
+                    <ul class="menu">
+                        <li><a href="./index.html">Inicio</a></li>
+                        <li><a href="quienes-somos.html">Quienes somos</a></li>                        
+                        <li><a href="./index.html#paquetes">Paquetes</a></li>
+                        <li><a href="./Circuitos.html">Circuitos</a></li>
+                    </ul>
+                    <div class="logueo">
+                        <button class="registro"><a href="./login.html?mode=register" target="_blank">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="#e8604c" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+                                    <path d="M16 19h6" />
+                                    <path d="M19 16v6" />
+                                    <path d="M6 21v-2a4 4 0 0 1 4 -4h4" />
+                                </svg> Registrarse</a></button>                                  
+                    </div>
+                </section>
+            </div>
+        </nav>
+    </header> 
 
   <div class="contact_form">
     <div class="formulario">
       <h1>Formulario de contacto</h1>
-      <h3>Escríbenos y en breve nos pondremos en contacto contigo</h3>
+      <h3>Dejanos tu consulta y nos pondremos en contacto a la brevedad</h3>
       <form action="submeter-formulario.php" method="post">
-        <p>
-          <label for="nombre" class="colocar_nombre">Nombre
-            <span class="obligatorio">*</span>
-          </label>
+        <p>          
           <input type="text" name="introducir_nombre" id="nombre" required="obligatorio"
-            placeholder="Escribe tu nombre">
+            placeholder="Nombre" aria-required="true">
         </p>
-        <p>
-          <label for="email" class="colocar_email">Correo Electrónico
-            <span class="obligatorio">*</span>
-          </label>
+        <p>          
+          <input type="text" name="introducir_apellido" id="apellido" required="obligatorio"
+            placeholder="Apellido" aria-required="true">
+        </p>
+        <p>          
           <input type="email" name="introducir_email" id="email" required="obligatorio"
-            placeholder="Escribe tu correo electrónico">
+            placeholder="Correo electrónico" aria-required="true">
         </p>
-        <p>
-          <label for="telefone" class="colocar_telefono">Teléfono
-          </label>
-          <input type="tel" name="introducir_telefono" id="telefono" placeholder="Escribe tu teléfono">
+        <p>          
+          <input type="tel" name="introducir_telefono" id="telefono" placeholder="Teléfono" aria-required="true">
         </p>
-        <p>
-          <label for="asunto" class="colocar_asunto">Asunto
-            <span class="obligatorio">*</span>
-          </label>
+        <p>          
           <input type="text" name="introducir_asunto" id="assunto" required="obligatorio"
-            placeholder="Escribe un asunto">
+            placeholder="Asunto" aria-required="true">
         </p>
-        <p>
-          <label for="mensaje" class="colocar_mensaje">Mensaje
-            <span class="obligatorio">*</span>
-          </label>
+        <p>         
           <textarea name="introducir_mensaje" class="texto_mensaje" id="mensaje" required="obligatorio"
-            placeholder="Deja aquí tu comentario..."></textarea>
+            placeholder="Deja aquí tu comentario..." aria-required="true"></textarea></textarea>
         </p>
         <button type="submit" name="enviar_formulario" id="enviar">
           <p>Enviar</p>
         </button>
-        <button type="submit" name="borrar" id="borrar">
-          <p>Borrar</p>
+        <button type="submit" name="cancelar" id="cancelar">
+          <p>Cancelar</p>
         </button>
         <p class="aviso">
           <span class="obligatorio"> * </span>los campos son obligatorios.
@@ -74,43 +94,75 @@
       </form>
     </div>
   </div>  
-  <script src="./contactanos.js"></script>
-</body>
 
-<footer>
+ <footer>
         <div class="footer-container">
             <div class="infored">
                 <img src="./Assets/imagenes/logo_turismo.ico" alt="logo" id="logo">
                 <div class="column">
                     <h5 id="contact">CONTACTO</h5>
                     <ul>
-                        <li>Av.Mosconi 3333, 9° A (1419)</li>
+                        <li>Av.Mosconi 1234, 9° A (1419)</li>
                         <li>Buenos Aires, Argentina</li>
-                        <li>Tel: 54 11 7878 1313</li>
-                        <li>Email: 13turismo@ejemplo.com</li>
+                        <li>Tel: +54 9 11 1234 5678</li>
+                        <li>Email: turismo@ejemplo.com</li>
                     </ul>
                 </div>
             </div>
-            <div class="footer-socials">
-                <div class="whatsapp">
-                    <img src="./Assets/imagenes/whatsapp.png" alt="">
-                </div>
+            <div class="footer-socials">               
                 <div class="redes-container">
                     <ul>
+                        <li><a href="https://web.whatsapp.com/" class="whatsapp" target="_blank"><i
+                                    class="fa-brands fa-whatsapp"></i></a></li>
                         <li><a href="https://www.facebook.com/" class="facebook" target="_blank"><i
                                     class="fa-brands fa-facebook-f fa-xs"></i></a></li>
                         <li><a href="https://www.instagram.com/" class="instagram" target="_blank"><i
                                     class="fa-brands fa-instagram"></i></a></li>
-                        <li><a href="https://twitter.com/" class="twitter" target="_blank"><i
-                                    class="fa-brands fa-x-twitter fa-xs"></i></a>
-                        </li>
+                        <li><a href="https://twitter.com/" class="x" target="_blank"><i
+                                    class="fa-brands fa-x-twitter fa-xs"></i></a></li>
+                        
                     </ul>
                 </div>
-            </div>
+            </div>            
         </div>
         <div class="foot">
             <p>&copy 2026 Turismo</p>
         </div>
-    </footer>
+        <div id="assistant-widget">
+            <button id="assistant-toggle" type="button" aria-expanded="false" aria-controls="assistant-panel">
+                <span class="assistant-avatar" aria-hidden="true">
+                    <i class="fa-solid fa-robot"></i>
+                </span>
+                <span>Asistente virtual</span>
+            </button>
 
+            <section id="assistant-panel" aria-label="Asistente de Turismo" hidden>
+                <header class="assistant-header">
+                    <span class="assistant-avatar" aria-hidden="true">
+                        <i class="fa-solid fa-robot"></i>
+                    </span>
+                    <div class="assistant-heading">
+                        <h2>Asistente de Turismo</h2>
+                        <p>Listo para ayudarte</p>
+                    </div>
+                    <button id="assistant-close" type="button" aria-label="Cerrar asistente">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </header>
+                <div id="assistant-messages" aria-live="polite">
+                    <p class="assistant-message">¡Hola! ¿En qué puedo ayudarte con tu viaje?</p>
+                </div>
+
+                <form id="assistant-form">
+                    <label for="assistant-input">Tu consulta</label>
+                    <input id="assistant-input" type="text" maxlength="2000" placeholder="Escribe tu pregunta..." required>
+                    <button type="submit">Enviar</button>
+                </form>
+                <a id="assistant-whatsapp" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">
+                    Hablar con un asesor por WhatsApp
+                </a>
+            </section>
+        </div>
+    </footer>
+</body>
 </html>

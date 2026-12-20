@@ -24,19 +24,19 @@ body {
 
 header {    
     background-size: cover;
-    padding-top: 0%;
-    padding-bottom: 0%;
-    margin-top: 0%;
-    margin-bottom: 0%;
-    width: auto;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    width: auto;      
 }
 
 nav {    
     justify-content: space-around;
     align-items: center;
     width: 100%;
-    margin: 0 auto;
-    padding: 0;
+    margin: 0;
+    padding: 0;    
 }
 
 #logo-nav {
@@ -225,13 +225,20 @@ a {
     text-align: center;
 }
 
-.banner img {
+.nosotros .banner img {
+    display: block;
     width: 100%;
     height: 50rem;
+    object-fit: cover;
+}
+
+.nosotros .banner {
+    width: 100%;
+    overflow: hidden;
 }
 
 .nosotros {
-    max-width: max-content;
+    max-width: 100%;
 }
 
 section .lugares {
@@ -304,17 +311,6 @@ h3 {
     }
 }
 
-/*.card {
-    width: 320px;
-    height: 320px;
-    display: grid;
-    grid-template-rows: minmax(100% 1fr);
-    grid-template-areas: "stack";
-    overflow: hidden;
-    border: 3px solid #333;
-    border-radius: 20px;
-}*/
-
 .card img,
 .card figcaption {
     grid-area: stack;
@@ -331,41 +327,6 @@ h3 {
 .card:hover img {
     transform: scale(1.1);    
 }
-
-/*.card figcaption {
-    background-color: transparent;
-    transform: translate(100% - 3rem);
-    transition: transform 0.6s;
-    /*color: #b1aaaa;*/
-/*    text-align: center;
-    padding-top: 40%;
-}
-
-.card figcaption h5 {
-    height: 3rem;
-    font-size: 2.5rem;
-    font-weight: light;
-}
-
-.card:hover figcaption {
-    transform-style: none;
-    background-color: rgba(149, 184, 230, 0.7);
-}
-
-.circuito {
-    font-size: large;
-    font-weight: 100;
-    font-family: "Montserrat";
-}
-
-h5 {
-    font-family: "Montserrat";
-    color: transparent;
-}
-
-h5:hover {
-    color: black;
-}*/
 
 #carrusel-contenido {
     margin: 14px auto;
@@ -804,7 +765,7 @@ h4 {
 #assistant-panel .assistant-heading p {
     margin: 0.15rem 0 0;
     color: #cbd2dc;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
 }
 
 #assistant-close {
@@ -833,7 +794,7 @@ h4 {
     gap: 0.65rem;
     overflow-y: auto;
     padding: 1rem;
-    background: #f4f6f9;
+    background: /*#f4f6f9 */ #F5E1CE;
 }
 
 #assistant-messages .assistant-message {
@@ -844,7 +805,8 @@ h4 {
     background: #fff;
     color: #081426;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-    font-size: 0.9rem;
+    font-size: 1rem;
+    font-weight: 600;
     line-height: 1.45;
 }
 
@@ -853,6 +815,7 @@ h4 {
     border-radius: 0.9rem 0.9rem 0.2rem 0.9rem;
     background: #e8604c;
     color: #fff;
+    border-color: 2px solid #000000;
 }
 
 #assistant-form {
@@ -877,9 +840,10 @@ h4 {
     padding: 0.65rem 0.75rem;
     border: 1px solid #cbd2dc;
     border-radius: 0.55rem;
-    color: #081426;
+    color: /*#081426 */ black;
     font: inherit;
-    font-size: 0.9rem;
+    font-size: 1rem;
+    font-weight: 400;
 }
 
 #assistant-input:focus {
@@ -1198,8 +1162,14 @@ h4 {
 
 .contenedor-presentacion h3 {
     text-align: left;
+    font-weight: 600;
 }
 
+.contenedor-presentacion p {
+    color: white;
+    font-size: larger;
+    font-weight: 400;
+}
 /*.whatsapp {
     grid-row: 2;
     justify-self: start;

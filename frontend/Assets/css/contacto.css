@@ -1,79 +1,74 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  height: 100%;
-  font-family: 'Noto Sans', sans-serif;  
+.formulario h3 {
+  font-size: large;
+  margin: 1rem auto 3rem;
+  font-weight: 400;
 }
 
 .contact_form {
   height: auto;
   width: 40%; 
   border-radius: 10px;
-  padding-top: 1.8rem;
-  padding-bottom: 1.2rem;
-  background-color: rgb(41, 39, 39);
-  padding-left: 1rem;
+  padding: 2rem;
+  margin: 10rem auto;
+  background-color: black;  
   display: flex;
   text-align: center;
+  display: flex;
+  justify-content: center;
 }
 
-input {
+.formulario input { 
   background-color: #fbfbfb;
-  width: 26.2rem;
-  height: 2.5rem;
+  width: 30rem;
+  height: 3rem;
   border-radius: 5px;
   border-style: solid;
-  border-width: 1px;
-  border-color: goldenrod;
+  border-width: 1px;  
   margin-top: 0.6rem;
   padding-left: 0.6rem;
   margin-bottom: 1.25rem;
 }
 
-textarea {
+.formulario textarea {
   background-color: #fdf7f7;
-  width: 26.2rem;
-  height: 9.4rem;
+  width: 35rem;
+  height: 12rem;
   border-radius: 5px;
   border-style: solid;
   border-width: 1px;
   border-color: black;
   margin-top: 0.6rem;
-  padding-left: 0.6rem;
+  
   margin-bottom: 1.25rem;
   padding-top: 0.9rem;
 }
 
-label {
-  display: block;
-  float: center;
-}
-
-button {
+.formulario button {
   height: 2.8rem;
   padding-left: 5px;
   padding-right: 5px;
   margin-bottom: 1.2rem;
   margin-top: 0.6rem;
   text-transform: uppercase;
-  background-color: rgb(243, 190, 57);
-  border-color: goldenrod;
+  background-color: #5b81cd;  
   border-style: solid;
   border-radius: 10px;
   width: 26.2rem;
   cursor: pointer;
 }
 
-button p {
-  color: black;
+#cancelar {
+  background-color: rgb(185, 7, 7);
 }
 
-span {
-  color: goldenrod;
+.formulario button p {
+  color: black;
+  font-weight: 600;
+}
+
+.formulario span {
+  color: white;
+  font-size: small;
 }
 
 .aviso {
@@ -81,40 +76,32 @@ span {
   color: #eee5c6;
 }
 
-h1 {
+.formulario h1 {
   font-size: 2.4rem;
   text-align: center;
-  padding-bottom: 1.2rem;
-  color: rgb(238, 174, 14);
+  padding-bottom: 0;
+  color: white;
 }
 
-h3 {
-  font-size: 15px;
-  padding-bottom: 1.9rem;
-  color: rgb(243, 206, 84);
-}
-
-p {
+.formulario p {
   font-size: 0.9rem;
-  color: goldenrod;
+  
 }
 
-::-webkit-input-placeholder {
+.formulario input::-webkit-input-placeholder,
+.formulario textarea::-webkit-input-placeholder {
   color: #a8a8a8;
 }
 
-::-webkit-textarea-placeholder {
+.formulario input::placeholder,
+.formulario textarea::placeholder {
   color: #a8a8a8;
 }
 
-.formulario input:focus {
-  outline: 0;
-  border: 1px solid goldenrod;
-}
-
+.formulario input:focus,
 .formulario textarea:focus {
   outline: 0;
-  border: 1px solid goldenrod;
+  border: 2px solid #5b81cd;
 }
 
 .tel {
@@ -124,25 +111,8 @@ p {
   margin-right: 1rem;
 }
 
-.contacto {
-  display: inline-flex;
-  margin-bottom: 1rem;
-}
-
-#contacto {
-  color: #0e0e0e !important;
-  margin-bottom: 1rem;
-  width: 100%;
-  text-align: right;
-  padding-left: 0%;
-  width: 45%;
-}
-
-.foot {
-  text-align: center;
-  width: 100%;
-  padding: 2em;
-  background-color: rgb(133, 36, 36);
+.obligatorio {
+  margin: 1rem auto 12rem;
 }
 
 @media screen and (max-width: 450px) {
@@ -156,19 +126,19 @@ p {
     max-width: 100%;
   }
 
-  button{
+  .formulario button {
     max-width: 100%;
   }
 
-  #mensaje{
+  .formulario #mensaje {
     max-width: 100%;
   }
 
-  input{
+  .formulario input {
     max-width: 100%;
   }
 
-   h1 {
+   .formulario h1 {
     font-size: 2.2rem;
     text-align: center;
   }
@@ -176,7 +146,7 @@ p {
 
 @media screen and (min-width:451px) and (max-width:767px) {
 
-  h1 {
+  .formulario h1 {
     font-size: x-large;
   }
   
@@ -187,11 +157,11 @@ p {
 
 @media screen and (min-width: 768px) and (max-width: 800px) {
    
-  h3 {
+  .formulario h3 {
     font-size: large;
   }
 
-  p {
+  .formulario p {
     font-size: 25px;    
   }
 
@@ -202,11 +172,11 @@ p {
 
 @media screen and (min-width: 801px) and (max-width: 880px){
 
-  h3 {
+  .formulario h3 {
     font-size: large;
   }
 
-  p {
+  .formulario p {
     font-size: 25px;    
   }
 
@@ -228,19 +198,19 @@ p {
     width: 80%;
   }
 
-  h1 {
+  .formulario h1 {
     font-size: 3rem;
   }
 
-  h3 {
+  .formulario h3 {
     font-size: larger;
   }
 
-  p, h4 {
+  .formulario p, .formulario h4 {
     font-size: 22px;
   }
 
-  input {
+  .formulario input {
     height: 4rem;
   }
 
@@ -256,19 +226,19 @@ p {
     width: 70%;
   }
 
-  h1 {
+  .formulario h1 {
     font-size: 3rem;
   }
 
-  h3 {
+  .formulario h3 {
     font-size: larger;
   }
 
-  p, h4 {
+  .formulario p, .formulario h4 {
     font-size: 22px;
   }
 
-  input {
+  .formulario input {
     height: 4rem;
   }
 
@@ -280,12 +250,7 @@ p {
 @media screen and (min-width: 1201px) {
 
    .contact_form {
-    width:  50%; 
-    margin: 0 auto ;
-   }
-
-   .formulario {
-    
-   }
+    width:  50%;     
+   }   
 }
 
