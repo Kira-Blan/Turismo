@@ -3,18 +3,20 @@
 
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tabla de Mensajes</title>
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="./Assets/css/style.css">
+  <link rel="stylesheet" href="./Assets/css/admin.css">
 
 </head>
 
-<body>
+<body class="admin-page">
   <header>
     <nav>
       <div>
-        <section class="top-nav">
-          <div id="logo-nav">
+        <section class="top-nav admin-top-nav">
+          <div class="admin-logo">
             <a href="index.html"><img src="./Assets/imagenes/Turismo_logo.png" id="logo-nav"></a>
           </div>
           <div class="top-nav-admin">
@@ -31,29 +33,31 @@
     </nav>
   </header>
 
-  <div class="container mt-4">
+  <div class="container mt-4 admin-content">
     <h1>Administración de mensajes</h1>
     <h3>Tabla de Mensajes</h3>
     <button id="btnTraerMensajes" class="btn btn-primary mb-3">Traer Mensajes</button>
-    <table id="tablaMensajes" class="table">
-      <thead class="thead-dark">
-        <tr>
-          <th scope="col">Id</th>
-          <th scope="col">Nombre</th>
-          <th scope="col">Email</th>
-          <th scope="col">Asunto</th>
-          <th scope="col">Fecha de envio</th>
-          <th scope="col">Mensaje</th>
-          <th scope="col">Leído</th>
-        </tr>
-      </thead>
-      <tbody>
-        <!-- Aquí se llenarán dinámicamente las filas -->
-      </tbody>
-    </table>
+    <div class="admin-table-responsive">
+      <table id="tablaMensajes" class="table">
+        <thead class="thead-dark">
+          <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Email</th>
+            <th scope="col">Asunto</th>
+            <th scope="col">Fecha de envio</th>
+            <th scope="col">Mensaje</th>
+            <th scope="col">Leído</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Aquí se llenarán dinámicamente las filas -->
+        </tbody>
+      </table>
+    </div>
   </div>
 
-  <div class="container mt-4">
+  <div class="container mt-4 admin-form">
     <h3>Formulario de Gestión</h3>
     <form id="formularioContacto">
       <div class="form-group">

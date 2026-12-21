@@ -123,7 +123,6 @@ nav {
 }
 
 #contactanos {
-    /*position: absolute; top: 0%; right:0%;*/
     content: none;
     margin: 20px 5px;
     text-align: right;
@@ -225,7 +224,7 @@ a {
     border: 2px solid red;        
     font-size: large;
     font-weight: bold;
-    color: #FF6B6B/*rgb(230, 73, 73)*/;
+    color: #FF6B6B;
     cursor: pointer;
     background-color: transparent;
     padding: 1rem;       
@@ -687,21 +686,6 @@ h4 {
         margin-left: 0;
     }
 
-    /*.menu-button-container{
-        margin-right: 3em;        
-    }
-
-    .menu {
-        margin-top: 3rem;
-        padding-right: 2em;
-        width: 100%;                      
-    }
-
-    li {
-        padding-left: 10em;  
-        background-color: #333;     
-    }*/
-
     p.Jujuy {
         font-size: 2.3rem;
         justify-self: center;
@@ -873,7 +857,7 @@ h4 {
     gap: 0.65rem;
     overflow-y: auto;
     padding: 1rem;
-    background: /*#f4f6f9 */ #F5E1CE;
+    background: #F5E1CE;
 }
 
 #assistant-messages .assistant-message {
@@ -919,7 +903,7 @@ h4 {
     padding: 0.65rem 0.75rem;
     border: 1px solid #cbd2dc;
     border-radius: 0.55rem;
-    color: /*#081426 */ black;
+    color: black;
     font: inherit;
     font-size: 1rem;
     font-weight: 400;
@@ -1125,20 +1109,6 @@ h4 {
     place-items: center;    
 }
 
-/*#pub {
-    padding: 0.5rem;
-    margin: 0.8rem;
-    display: inline-block;
-    position: absolute;
-    background-color: aliceblue;
-    font-size: medium;
-    font-weight: 400;
-}
-
-#img_pub {
-    width: 100%;
-}*/
-
 .a_promo,
 .a_promo:link,
 .a_promo:visited {
@@ -1172,10 +1142,6 @@ h4 {
 .lugar {
     font-size: 2rem;
 }
-
-/* .estadia, .pension, .traslado {
-    
-  } */
 
 .precio {
     display: inline-block;
@@ -1232,9 +1198,7 @@ h4 {
 
 
 .contenedor-presentacion {
-    font-size: 1rem;    
-   /* border: 1px solid #dcdcdc;
-    box-shadow: 2px 2px 5px #888888; */
+    font-size: 1rem;
     margin: 3rem;
     padding: 2rem;
 }
@@ -1249,12 +1213,6 @@ h4 {
     font-size: larger;
     font-weight: 400;
 }
-/*.whatsapp {
-    grid-row: 2;
-    justify-self: start;
-    transform: translate(8rem, 3rem);
-    animation: salto-pausa 5s ease-in-out infinite;
-}*/
 
 @keyframes salto-pausa {
   0%, 100% {
@@ -1327,12 +1285,6 @@ h4 {
     }
 }
 
-/*.whatsapp img {
-    display: block;
-    width: 5.5rem;
-    height: auto;
-}*/
-
 @media screen and (max-width: 450px) {
     .footer-container {
         display: grid;
@@ -1363,12 +1315,6 @@ h4 {
         padding: 0.5rem;
     }
 
-    /*.whatsapp {
-        grid-column: 1;
-        grid-row: 2;
-        margin-left: 5rem;
-        transform: translateY(0.5rem);
-    }*/
     .redes-container {
         grid-column: 2;
         grid-row: 1;

@@ -22,7 +22,7 @@ body {
 .form-contenido {
     width: 100%;
     max-width: 450px;
-    background-color: /*rgb(56, 55, 54);*/ black;
+    background-color: black;
     padding: 50px 60px 70px;
     text-align: center;
     border-radius: 25px;
@@ -50,7 +50,6 @@ body {
 .input-field {
     background-color: white;
     margin: 15px 0;
-    /*padding: 0.5em;*/
     border-radius: 3px;
     display: flex;
     align-items: center;
@@ -64,7 +63,7 @@ input {
     border:none;
     outline: none;
     padding: 10px 15px;
-    color: /*#FFFFFF*/ black;    
+    color: black;    
 }
 
 .input::placeholder {

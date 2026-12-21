@@ -15,7 +15,7 @@ import json
 import os
 import re
 import secrets
-import time, datetime
+import datetime
 #--------------------------------------------------------------------
 from pathlib import Path
 from dotenv import load_dotenv
@@ -202,19 +202,6 @@ class Mensaje:
         self.cursor.execute(sql, valores)
         self.conn.commit()
         return self.cursor.rowcount > 0
-
-    #----------------------------------------------------------------
-    def eliminar_mensaje(self, id):
-        # Eliminamos un producto de la tabla a partir de su código
-        self.cursor.execute(f"DELETE FROM contacto WHERE id = {id}")
-        self.conn.commit()
-        return self.cursor.rowcount > 0
-
-    #----------------------------------------------------------------
-    def mostrar_mensaje(self, id):
-         sql = f"SELECT id, nombre, email, telefono, asunto, consulta, fecha_envio, leido, gestion, fecha_gestion FROM contacto WHERE id = {id}"
-         self.cursor.execute(sql)
-         return self.cursor.fetchone()
 
 
 # Creamos el objeto
@@ -580,14 +567,6 @@ def cerrar_sesion():
 
 #--------------------------------------------------------------------
 app.register_blueprint(admin_bp)
-
-
-# mensaje.enviar_mensaje("Tucho", "tucho@gmail.com", "123456789", "Ahora si", "Esta consulta es para ver la conexion a la base de datos")
-# respuesta = mensaje.listar_mensajes()
-# print(mensaje.responder_mensaje(1, "Ya le contesté"))
-# print(mensaje.eliminar_mensaje(3))
-# print(mensaje.mostrar_mensaje(2))
-
 
 #--------------------------------------------------------------------
 if __name__ == "__main__":
