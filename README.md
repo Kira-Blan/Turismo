@@ -1,6 +1,6 @@
 # Turismo
 
-![Logo de Turismo](/frontend/Assets/imagenes/Turismo_logo.png)
+![Logo de Turismo](/frontend/Assets/imagenes/logo_turismo.ico)
 
 Aplicación web full-stack para una agencia de viajes enfocada en destinos turísticos de Argentina. Permite explorar destinos y circuitos, consultar paquetes turísticos, enviar consultas mediante un formulario de contacto, gestionar usuarios con autenticación y roles, administrar mensajes desde un panel protegido y chatear con un asistente virtual impulsado por **Google Gemini**.
 
